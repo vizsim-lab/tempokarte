@@ -1,0 +1,26 @@
+nr: 14
+status: research
+name: Berlin, Uber-Fahrten 2019 (FCD)
+traeger: Uber Movement (abgeschaltet), aufbereitet in vizsim/unfallkarte
+was: >-
+  mittleres Tempo von Pkw je Straßenabschnitt, Fahrtrichtung und Stunde des Tages, über alle Tage
+  des Quartals; laut Uber dazu Standardabweichung, Median und V85, wo genug Fahrten vorliegen
+umfang: 33.480 Abschnitte, 2. Quartal 2019; Werte für alle 24 Stunden haben 38 % davon
+lizenz: CC BY-NC 4.0
+lizenz_url: https://creativecommons.org/licenses/by-nc/4.0/
+lizenz_stand: >-
+  so in der Unfallkarte angegeben; ein Projekt der Uni Heidelberg mit denselben Daten nennt CC BY-NC
+  3.0 US
+links:
+  - https://github.com/vizsim/unfallkarte/blob/main/pipeline/src/unfallkarte/uber.py
+  - https://medium.com/uber-movement/working-with-uber-movement-speeds-data-cc01d35937b3
+  - https://github.com/GIScience/socialmedia2traffic-api
+notiz: >-
+  Fertige Kacheln mit den Mittelwerten (speed_0 bis speed_23) liegen im Bucket der Unfallkarte:
+  https://tiles.vizsim.de/file/unfallkarte-data-v2/traffic/uber_speed.pmtiles (12,9 MB). Für das V85
+  die archivierte Rohdatei movement-speeds-quarterly-by-hod-berlin-2019-Q2.csv.zip (derselbe Bucket,
+  raw/uber/) neu rechnen, Geometrie wie in uber.py. Zur Prüfung mit der Verkehrsdetektion desselben
+  Quartals vergleichen (berlin_viz), aber nie mit ihr mitteln. Limit aus dem Datensatz der Stadt. Kein
+  Export: Die Lizenz schließt kommerzielle Nutzung aus. In Deutschland gab es Uber Movement nur für
+  Berlin.
+geprueft: 2026-12-21

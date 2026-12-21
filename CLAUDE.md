@@ -38,7 +38,8 @@ Diese Datei = die Regeln, die in jeder Session gelten.
   aus: solche Dateien von Hand laden.
 - **Quellen ohne Lizenz** (docs/QUELLEN.md) nur von öffentlichen Stellen und nur ohne Bedingungen: Block
   `ohne_lizenz`, in der Karte „ohne Lizenz“ mit Link zum Original und „Entfernen lassen“, kein Export.
-  Jede andere Quelle braucht eine Lizenz, die eine öffentliche Karte erlaubt.
+  Jede andere Quelle braucht eine Lizenz, die eine öffentliche Karte erlaubt. CC BY-NC reicht, solange die
+  Karte nicht kommerziell ist; auch dann kein Export.
 - **Keine Namen einzelner Beschäftigter** in Daten, Doku oder Issues, nur Behörden und Funktionsadressen.
 - **Ohne API-Schlüssel:** Hintergrund OpenFreeMap (lokale `public/style.json`), Relief Mapterhorn, Suche
   Photon. Die Karte wartet auf `style.load`, nicht auf `load`, und muss ohne Hintergrundkarte laufen.

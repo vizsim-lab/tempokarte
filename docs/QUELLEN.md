@@ -22,16 +22,29 @@ Wie die BASt die Stellen für 2010–2014 ausgewählt und ihre Werte auf das Net
 
 | Quelle | Was gemessen wird | Umfang | Lizenz | Was fehlt |
 |---|---|---|---|---|
+| [Berlin](https://daten.berlin.de/datensaetze/verkehrsdetektion-berlin), Verkehrsdetektion | Stundenmittel für Kfz, Pkw, Lkw | rund 290 Querschnitte, 2015 bis Juni 2025 | dl-de/by-2-0 | Leser aus der Zählkarte um das Tempo ergänzen; keine Verteilung, also kein V85; Limit aus dem [Datensatz der Stadt](https://daten.berlin.de/datensaetze/tempolimits-wfs-08198ab7) (dl-de/zero-2-0) |
+| [Berlin, Uber-Fahrten](https://github.com/vizsim/unfallkarte/blob/main/pipeline/src/unfallkarte/uber.py) (FCD) | Mittel je Abschnitt, Richtung und Stunde, V85 in der Rohdatei | 33.480 Abschnitte, 2. Quartal 2019 | CC BY-NC 4.0 | eigene Familie „Strecke“ mit Regler für die Uhrzeit; Kacheln gibt es in der Unfallkarte |
+| [Berlin zählt Mobilität](https://berlin-zaehlt.de/csv/), Telraam | je Stunde V85 und Pkw je 10-km/h-Klasse | private Kamerazähler, seit 2021 | CC BY 4.0 | neuer Leser; nur als „geschätzt“ |
 | [Moers](https://www.offenesdatenportal.de/dataset/verkehrszahlung-in-moers-2021), Seitenradar | jedes Fahrzeug, Limit im Dateinamen | rund 540 Tage an 140 Stellen, 2010–2022 | dl-de/zero-2-0 | Leser aus der Zählkarte um das Tempo ergänzen |
 | [Olpe](https://opendata.olpe.de/dataset/?q=Verkehrsmessung), Radar | jedes Fahrzeug mit Klasse und Richtung | 13 Messungen, 2025–2026 | dl-de/by-2-0, eine CC BY 4.0 | ebenso; Limit aus OpenStreetMap |
-| [Berlin](https://daten.berlin.de/datensaetze/verkehrsdetektion-berlin), Verkehrsdetektion | Stundenmittel für Kfz, Pkw, Lkw | rund 290 Querschnitte, 2015 bis Juni 2025 | dl-de/by-2-0 | ebenso; keine Verteilung, also kein V85; Limit aus dem [Datensatz der Stadt](https://daten.berlin.de/datensaetze/tempolimits-wfs-08198ab7) (dl-de/zero-2-0) |
-| [Berlin zählt Mobilität](https://berlin-zaehlt.de/csv/), Telraam | je Stunde V85 und Pkw je 10-km/h-Klasse | private Kamerazähler, seit 2021 | CC BY 4.0 | neuer Leser; nur als „geschätzt“ |
 | [Lkw-FCD 2019](https://zenodo.org/records/18978058) | Reisezeit von Lkw je Autobahnabschnitt | alle Autobahnen, 1,2 GB | CC BY 4.0 | eigene Familie „Strecke“, neuer Leser |
+
+**Berlin zuerst:** Dort haben drei Quellen unabhängig voneinander gemessen, und die Stadt veröffentlicht
+ihre Tempolimits. Verkehrsdetektion und Uber überschneiden sich im 2. Quartal 2019. So lässt sich prüfen,
+wie weit Reisetempo und Punktmessung an derselben Stelle auseinanderliegen.
 
 **Telraam** ist die einzige offene Quelle mit einer Verteilung an gewöhnlichen Stadtstraßen. Das Tempo
 ist aus der angenommenen Fahrzeuglänge geschätzt und liegt nach
 [eigener Auswertung](https://telraam.net/scienceus/blog/precision-accuracy-and-validations-of-the-original-telraam-sensor)
-rund 10 % zu niedrig, bei erst zwei Vergleichen mit Radar.
+rund 10 % zu niedrig, bei erst zwei Vergleichen mit Radar. Den Nachfolger S2 nennt eine
+[Studie der FHNW](https://www.fhnw.ch/plattformen/verkehr-mobilitaet/validierung-von-telraam-sensoren-zur-verkehrszaehlung-und-geschwindigkeitsmessung/)
+(September 2026) für Geschwindigkeiten verlässlich, Zahlen dazu fehlen noch. Außerhalb von „Berlin zählt
+Mobilität“ gilt CC BY-NC 4.0, der Abruf braucht einen API-Schlüssel wie in der Unfallkarte.
+
+**Hamburg** veröffentlicht keine Geschwindigkeiten: Die Wärmebildkameras
+[zählen nur](https://www.hamburg.de/politik-und-verwaltung/behoerden/bvm/aktuelles/pressemeldungen/news-verkehrszaehlprojekt-192548),
+die Verkehrslage kennt nur Stufen, und Uber Movement gab es in Deutschland
+[nur für Berlin](https://www.nahverkehrspraxis.de/uber-movement-neue-plattform-fuer-verkehrsdaten/).
 
 ## Floating Car Data
 
@@ -42,8 +55,8 @@ wird nie gemischt.
 |---|---|---|
 | [Lkw-Reisezeiten 2019](https://zenodo.org/records/18978058), Uni Wuppertal mit Daten des ADAC ([Aufsatz](https://pmc.ncbi.nlm.nih.gov/articles/PMC13069021/)) | Reisezeit von Lkw über 7,5 t je Abschnitt, alle 10 Minuten, werktags 4–20 Uhr, mit Geometrie | **ja, CC BY 4.0** – sagt aber nichts über Pkw und Tempolimits |
 | [enviroCar](https://opendata.stadt-muenster.de/dataset/envirocar-fahrzeug-sensordaten-und-fahrtstrecken) | einzelne Fahrten Freiwilliger mit Tempo aus dem Auto, seit 2013 | ja, ODbL – aber keine Stichprobe, je Abschnitt nur einzelne Personen |
-| [Uber Movement Berlin](https://zenodo.org/records/11657841) | Tempo je Straßenabschnitt, Januar 2020 | nein: CC BY-NC, bei Uber nicht mehr abrufbar |
-| [MeTS-10](https://github.com/iarai/MeTS-10) (HERE), Berlin | Tempo je Straßenabschnitt alle 15 Minuten | nein: nur akademische, nicht kommerzielle Nutzung |
+| [Uber Movement Berlin](https://github.com/vizsim/unfallkarte/blob/main/pipeline/src/unfallkarte/uber.py) | Tempo je Straßenabschnitt und Stunde des Tages, 2. Quartal 2019, archiviert in der Unfallkarte | **ja, CC BY-NC 4.0** – solange die Karte nicht kommerziell ist, und ohne Export |
+| [MeTS-10](https://github.com/iarai/MeTS-10) (HERE), Berlin | Tempo je Straßenabschnitt alle 15 Minuten | nein: nur für akademische Zwecke, Weitergabe unter offenen Lizenzen verboten |
 | [Verkehrslage Hamburg](https://suche.transparenz.hamburg.de/dataset/verkehrslage-auf-autobahnen-schleifen-hamburg25) (INRIX) | vier Stufen von „fließend“ bis „gestaut“ | offen, aber ohne km/h |
 | [FCD des Landes Berlin](https://archiv.berliner-verkehr.de/2026/08/12/offene-verkehrsdatenplattform-berlin-datenbestand-nutzung-und-transparenz-aus-senat/) | Grundlage der Verkehrslage | nein: laut Senat (August 2026) aus Lizenzgründen nicht veröffentlicht |
 
@@ -83,9 +96,15 @@ Ein sichtbares Display kann das Tempo selbst senken. Solche Werte bekommen in de
 
 - **[UTD19](https://utd19.ethz.ch/)** (Schleifen in zwölf deutschen Städten): nur für akademische und
   nicht kommerzielle Zwecke.
-- **Telraam außerhalb von „Berlin zählt Mobilität“:** CC BY-NC 4.0.
+- **[Modellierte Geschwindigkeiten für elf Städte](https://heigit.org/social-media-data-for-better-routing-of-open-source-navigational-services/)**
+  (HeiGIT): aus Tweets und OpenStreetMap geschätzt, keine Messung.
 - **Stundenwerte der BASt, Kameras in Hamburg, Dauerzählstellen von Straßen.NRW:** nur Mengen.
 - **Spitzenwerte und Verstöße aus Kontrollen:** kein Bild aller Fahrzeuge.
+
+## Quellen mit CC BY-NC
+
+Die Tempokarte ist nicht kommerziell. Daten unter CC BY-NC dürfen deshalb hinein, mit Namensnennung und
+Lizenz wie überall, aber ohne Export. Wer die Karte kommerziell nutzen will, muss diese Ebenen weglassen.
 
 ## Quellen ohne Lizenz
 
