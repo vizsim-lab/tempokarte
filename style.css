@@ -36,6 +36,7 @@ body {
   --ui-text-muted: #6b7280;
   --ui-accent: #1d4ed8;
   --ui-hover: #f3f4f6;
+  --marke: #e84e0e; /* Orange des Logos, nur für Zeichen und Schriftzug */
 }
 
 /* ────────────── Legend Style ────────────── */
@@ -50,12 +51,14 @@ body {
   color: var(--ui-text-strong);
 }
 
-/* Kleines Zeichen vor dem Titel: gezeichnet im 32er-Raster, 1 Einheit = 1 px (scharf). */
+/* Zeichen und Schriftzug wie im Logo (docs/LOGO.md): „Tempo“ fett, „karte“ leichter in Orange */
 .legend-logo {
   flex: none;
   width: 28px;
-  height: 26px;
+  height: 28px;
 }
+.legend-logo-orange { fill: var(--marke); }
+.wortmarke span { font-weight: 500; color: var(--marke); }
 
 .legend-subtext {
   margin-top: 2px;
@@ -773,7 +776,7 @@ body {
 
   .legend-logo {
     width: 24px;
-    height: 22px;
+    height: 24px;
   }
 
   .legend-subtext br {

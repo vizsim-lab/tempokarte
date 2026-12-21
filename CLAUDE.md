@@ -3,7 +3,7 @@
 Karte der gemessenen Geschwindigkeiten in Deutschland: wie schnell an Messstellen gefahren wird, was dort
 erlaubt ist, wie viele schneller fahren. Zum Start die Autobahn-Zählstellen der BASt (2010–2014, 2024).
 Aufbau und Stil wie `vizsim-lab/zaehlkarte`; von dort stammen auch Karten-, Such- und Panel-Bausteine.
-Überblick: `README.md`. Einzelheiten: `docs/` (QUELLEN, KARTE, ENTWICKLUNG).
+Überblick: `README.md`. Einzelheiten: `docs/` (QUELLEN, KARTE, ENTWICKLUNG, LOGO).
 Diese Datei = die Regeln, die in jeder Session gelten.
 
 ## Harte Regeln
@@ -59,7 +59,8 @@ Diese Datei = die Regeln, die in jeder Session gelten.
 - **Sprache:** Deutsch in Doku, Kommentaren und Bezeichnern. Oberfläche Deutsch und Englisch: jeder neue
   Text in beiden Sprachen in `js/sprache/texte.js`, der deutsche auch im HTML (Tests prüfen beides).
 - **Farben:** Blau für Geschwindigkeiten, Orange für Anteile und für alles über dem Limit. Neue Stufen mit
-  gleichen Helligkeitsschritten, nie nur Farbe als Träger einer Aussage.
+  gleichen Helligkeitsschritten, nie nur Farbe als Träger einer Aussage. Das Orange des Logos (`--marke`)
+  nur für Zeichen und Schriftzug.
 - **Tests:** Jede Falle eines Formats bekommt einen Test mit synthetischer Datei, neues Verhalten der Karte
   einen in `tests/web/`. Vor jedem Push `pnpm test:unit`, `pnpm test:web`, in `pipeline/`
   `uv run pytest` und `uv run ruff check`.

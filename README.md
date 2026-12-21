@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/logo/tempokarte-logo-weiss.svg">
+  <img src="public/logo/tempokarte-logo.svg" width="420" alt="Logo der Tempokarte: eine Kartennadel als Zeiger eines Tachos">
+</picture>
+
 # Tempokarte – wie schnell in Deutschland wirklich gefahren wird
 
 Wie schnell fahren die Leute auf der Autobahn, wo kein Tempolimit gilt? Wie viele halten sich an 120?
