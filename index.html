@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tempokarte – wie schnell in Deutschland wirklich gefahren wird</title>
+  <meta name="description" content="Gemessene Geschwindigkeiten auf einer Karte: wie schnell an Messstellen in Deutschland gefahren wird, was dort erlaubt ist und wie viele schneller fahren. Zum Start 112 Zählstellen an Autobahnen.">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <!-- Texte: Deutsch steht hier als Standard; data-i18n / data-i18n-attr nennen die Schlüssel in
+       js/sprache/texte.js, die der Sprachumschalter (DE/EN) einsetzt. -->
+  <div id="map" aria-label="Karte" data-i18n-attr="aria-label:karte"></div>
+
+  <div class="legend" id="legend">
+    <!-- Handy-Layout: Legende startet als Streifen (Grenze wie MOBIL_BIS in js/utils/platzRechnung.js) -->
+    <script>if (matchMedia("(max-width: 760px)").matches) document.currentScript.parentElement.classList.add("collapsed");</script>
+    <div class="legend-header legend-title" data-toggle="legend-root">
+      <div class="legend-kopf">
+        <div class="legend-kopfzeile">
+          <div class="legend-heading">
+            <!-- Zeichen wie das Favicon: ein Tacho über der Straße -->
+            <svg class="legend-logo" viewBox="2 5 28 19.5" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="3" d="M6.5 16.5a9.5 9.5 0 0 1 19 0"/><path stroke-width="2.4" d="m16 16.3 3.5-4.4"/></g><path fill="currentColor" fill-rule="evenodd" d="M3 20h26a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1zM5 21h4v2h-4zM11 21h4v2h-4zM17 21h4v2h-4zM23 21h4v2h-4z"/></svg>
+            Tempokarte
+          </div>
+          <div id="sprachwahl" class="sprachwahl" role="group" aria-label="Sprache wählen" data-i18n-attr="aria-label:sprache.wahl">
+            <button type="button" class="is-active" data-sprache="de" lang="de" title="Deutsch" aria-pressed="true">DE</button>
+            <button type="button" data-sprache="en" lang="en" title="English" aria-pressed="false">EN</button>
+          </div>
+        </div>
+        <div class="legend-subtext"><span data-i18n="legende.untertitel">Wie schnell in Deutschland wirklich gefahren wird</span>
+          <span class="info-icon" data-tip="Gemessene Geschwindigkeiten an festen Zählstellen der Autobahnen: Pkw, Krafträder und Lieferwagen bis 3,5 t, Mittel über alle Tage und Stunden. Nur Messwerte, keine Modelle." data-i18n-attr="data-tip:legende.info">i</span>
+        </div>
+      </div>
+      <button class="toggle-arrow toggle-root open" type="button" aria-expanded="true" aria-label="Legende ein-/ausklappen" data-i18n-attr="aria-label:legende.klappen"></button>
+    </div>
+
+    <div class="legend-body">
+      <div class="legend-section-divider"></div>
+      <div class="legend-section" data-section="kennzahl">
+        <div class="legend-section-title"><span data-i18n="kennzahl.titel">Was die Farbe zeigt</span></div>
+        <div class="legend-chips" id="kennzahl-chips" role="radiogroup" aria-label="Kennzahl" data-i18n-attr="aria-label:kennzahl.gruppe">
+          <button type="button" class="legend-chip is-active" data-kennzahl="tempo" role="radio" aria-checked="true" data-i18n="kennzahl.tempo">mittleres Tempo</button>
+          <button type="button" class="legend-chip" data-kennzahl="ueber" role="radio" aria-checked="false" data-i18n="kennzahl.ueber">über dem Limit</button>
+          <button type="button" class="legend-chip" data-kennzahl="v85" role="radio" aria-checked="false" data-i18n="kennzahl.v85">V85</button>
+        </div>
+        <div class="legend-hint" id="kennzahl-hinweis"></div>
+        <div class="legend-items" id="stufen-legende"></div>
+        <div class="zeichen-hilfe">
+          <!-- Die geteilte Scheibe der Karte: jede Hälfte liegt auf der Straßenseite, auf der sie fährt -->
+          <svg viewBox="0 0 34 40" width="34" height="40" aria-hidden="true"><path class="zh-strasse" d="M17 0v40"/><circle class="zh-rand" cx="17" cy="20" r="11.5"/><path class="zh-links" d="M16 10a10 10 0 0 0 0 20z"/><path class="zh-rechts" d="M18 10a10 10 0 0 1 0 20z"/><path class="zh-pfeil" d="M31 26V13m-2.6 2.8L31 13l2.6 2.8M3 14v13m-2.6-2.8L3 27l2.6-2.8"/></svg>
+          <span data-i18n="zeichen.hilfe">Jede Hälfte ist eine Fahrtrichtung und liegt auf ihrer Straßenseite. Kleine Zeichen: Messung von 2014 oder früher.</span>
+        </div>
+      </div>
+
+      <div class="legend-section-divider"></div>
+      <div class="legend-section" data-section="limits">
+        <div class="legend-section-title"><span data-i18n="limits.titel">Je Tempolimit im Ausschnitt</span>
+          <span class="info-icon" id="limits-tip" data-tip="Einfaches Mittel der Fahrtrichtungen, die gerade in der Karte zu sehen sind. Es beschreibt diese Messstellen, nicht das ganze Autobahnnetz." data-i18n-attr="data-tip:limits.tip">i</span>
+        </div>
+        <table class="limits" id="limits">
+          <thead><tr>
+            <th scope="col"><span class="nur-vorlesen" data-i18n="limits.limit">Tempolimit</span></th>
+            <th scope="col" data-i18n="limits.anzahl">Richtungen</th>
+            <th scope="col" data-i18n="limits.mittel">Mittel</th>
+            <th scope="col" data-i18n="limits.spanne">kleinster bis größter Wert</th>
+          </tr></thead>
+          <tbody id="limits-zeilen"></tbody>
+          <tfoot><tr><td colspan="3"></td><td id="limits-achse"></td></tr></tfoot>
+        </table>
+        <div class="legend-hint" id="limits-hinweis" hidden></div>
+      </div>
+
+      <div class="legend-section-divider"></div>
+      <div class="legend-section" data-section="filter">
+        <div class="filter-jahre">
+          <div class="row row--between"><span class="legend-section-title" data-i18n="filter.zeitraum">Zeitraum</span><strong id="jahre-wert"></strong></div>
+          <div class="doppelregler">
+            <input type="range" id="jahr-von" aria-label="Jahr von" data-i18n-attr="aria-label:filter.jahr_von">
+            <input type="range" id="jahr-bis" aria-label="Jahr bis" data-i18n-attr="aria-label:filter.jahr_bis">
+          </div>
+          <div class="legend-hint" id="jahre-hinweis"></div>
+        </div>
+      </div>
+
+      <div class="legend-section-divider"></div>
+      <div class="legend-section collapsed" data-section="strecke">
+        <div class="legend-section-title" data-toggle="strecke"><span><span data-i18n="strecke.titel">Strecke</span> <span class="count-badge" id="strecke-aktiv" hidden></span></span>
+          <button class="toggle-arrow section-arrow" type="button" aria-expanded="false" aria-label="Filter nach Strecke ein-/ausklappen" data-i18n-attr="aria-label:strecke.klappen"></button>
+        </div>
+        <div class="legend-section-content" id="strecke-filter"></div>
+      </div>
+      <button type="button" class="link-knopf filter-zurueck" id="filter-zurueck" hidden data-i18n="filter.zurueck">Alle Filter zurücksetzen</button>
+
+      <div class="legend-section-divider"></div>
+      <div class="legend-section collapsed" data-section="quellen">
+        <div class="legend-section-title" data-toggle="quellen"><span data-i18n="quellen.titel">Quellen &amp; Lizenzen</span>
+          <button class="toggle-arrow section-arrow" type="button" aria-expanded="false" aria-label="Quellen ein-/ausklappen" data-i18n-attr="aria-label:quellen.klappen"></button>
+        </div>
+        <div class="legend-section-content" id="quellen-text"></div>
+      </div>
+
+      <div id="feature-count-wrapper">
+        <div class="fc-stats">
+          <span class="fc-stat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9"/></svg>
+            <span id="fc-stellen">–</span> <span data-i18n="zaehler.stellen">Zählstellen</span></span>
+          <span class="fc-stat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20V4M4.5 7.5 8 4l3.5 3.5M16 4v16M12.5 16.5 16 20l3.5-3.5"/></svg>
+            <span id="fc-richtungen">–</span> <span data-i18n="zaehler.richtungen">Fahrtrichtungen</span></span>
+        </div>
+        <div class="fc-links">
+          <span class="fc-badge" data-tip="Im Aufbau: Weitere Quellen kommen dazu, Werte ohne Gewähr." data-i18n-attr="data-tip:beta.tip">Beta</span>
+          <a href="https://github.com/vizsim-lab/tempokarte" target="_blank" rel="noopener" aria-label="Code auf GitHub" title="Code und Pipeline auf GitHub" data-i18n-attr="aria-label:github.label;title:github.titel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+          </a>
+          <a href="https://github.com/vizsim-lab/tempokarte/issues/new?template=quelle-melden.yml" target="_blank" rel="noopener" aria-label="Messdaten melden" title="Geschwindigkeitsmessungen melden" data-i18n-attr="aria-label:melden.label;title:melden.titel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14h.01"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside id="detail" class="detail-panel" hidden aria-label="Details zur Zählstelle" data-i18n-attr="aria-label:panel.detail"></aside>
+
+  <button id="map-settings-toggle" class="map-settings-toggle" type="button" aria-expanded="false" aria-controls="map-settings-panel" aria-label="Karteneinstellungen" data-i18n-attr="aria-label:einstellungen">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+  </button>
+  <section id="map-settings-panel" class="map-settings-panel is-collapsed" aria-label="Karteneinstellungen" data-i18n-attr="aria-label:einstellungen">
+    <div class="map-settings-panel-content">
+      <strong data-i18n="einstellungen.hintergrund">Hintergrundkarte</strong>
+      <div class="basemap-grid">
+        <button class="basemap-btn selected" type="button" data-basemap="positron"><span class="basemap-preview basemap-preview-positron"></span><span class="basemap-label">Positron</span></button>
+        <button class="basemap-btn" type="button" data-basemap="osm"><span class="basemap-preview basemap-preview-osm"></span><span class="basemap-label">OSM</span></button>
+        <button class="basemap-btn" type="button" data-basemap="satellite"><span class="basemap-preview basemap-preview-satellite"></span><span class="basemap-label" data-i18n="einstellungen.luftbild">Luftbild</span></button>
+      </div>
+      <div class="terrain-row">
+        <div><strong data-i18n="einstellungen.relief">Relief</strong><p data-i18n="einstellungen.relief_text">Gelände aus Mapterhorn</p></div>
+        <label class="switch"><input type="checkbox" id="toggle-relief"><span class="switch-slider"></span></label>
+      </div>
+    </div>
+  </section>
+  <div id="bottom-left-ui-container"><div id="custom-nav-control"></div></div>
+  <div id="fehler" class="error-banner" hidden role="alert"></div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Tempokarte</title>
+  <rect width="32" height="32" rx="7" fill="#111111"/>
+  <g fill="none" stroke="#ffffff" stroke-linecap="round"><path stroke-width="3" d="M6.5 17.5a9.5 9.5 0 0 1 19 0"/><path stroke-width="2.4" d="m16 17.3 3.5-4.4"/></g>
+  <path fill="#ffffff" fill-rule="evenodd" d="M4 21h24a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1zM5.5 22h3.6v2H5.5zM11.3 22h3.6v2h-3.6zM17.1 22h3.6v2h-3.6zM22.9 22h3.6v2h-3.6z"/>
+</svg>

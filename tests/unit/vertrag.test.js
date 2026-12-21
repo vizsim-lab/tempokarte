@@ -1,0 +1,69 @@
+// Die echten Kartendaten in public/data/: Aufbau wie in pipeline/src/tempokarte/site.py beschrieben,
+// und die Auswertung der Karte trifft die veröffentlichten Werte.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { ansicht, auswertung, entpacke, standardZustand } from "../../js/data/modell.js";
+
+const lies = (pfad) => JSON.parse(readFileSync(new URL(`../../public/data/${pfad}`, import.meta.url)));
+const manifest = lies("manifest.json");
+const index = lies(manifest.dateien.index);
+const daten = entpacke(index);
+
+test("Kontrolle: 2024 je Limit wie in Tabelle 7 der BASt-Studie zum Tempolimit (März 2025)", () => {
+  const zustand = { ...standardZustand(daten), jahre: [2024, 2024] };
+  const je = Object.fromEntries(auswertung(ansicht(daten, zustand), daten.limits).map((a) => [a.gruppe, [a.mittel?.toFixed(1), a.n]]));
+  assert.deepEqual(je["80"], ["85.0", 4]);
+  assert.deepEqual(je["100"], ["99.7", 16]);
+  assert.deepEqual(je["120"], ["112.0", 17]);
+  assert.deepEqual(je.ohne, ["124.1", 78]);
+  // Tempo 130 steht dort nur als Szenario; gemessen sind acht Richtungen, zwei davon (Geisingen)
+  // mit unvollständiger Verteilung
+  assert.deepEqual(je["130"], ["122.2", 6]);
+});
+
+test("Manifest: Quellen mit Lizenz oder Herausgabe, Umfang wie in index.json", () => {
+  assert.match(manifest.erzeugt, /^\d{4}-\d{2}-\d{2}$/);
+  assert.deepEqual(manifest.quellen.map((q) => q.code), index.quellen);
+  for (const q of manifest.quellen) {
+    assert.ok(Boolean(q.lizenz) !== Boolean(q.ohne_lizenz), q.code);
+    assert.match(q.portal, /^https:\/\//);
+    const stellen = daten.stellen.filter((s) => s.quelle === q.code);
+    assert.equal(stellen.length, q.stellen);
+    assert.equal(stellen.flatMap((s) => s.richtungen.flatMap((r) => r.messungen)).length, q.messungen);
+  }
+});
+
+test("Stellen liegen in Deutschland, haben ein oder zwei gemessene Richtungen", () => {
+  assert.equal(new Set(daten.stellen.map((s) => s.id)).size, daten.stellen.length);
+  for (const s of daten.stellen) {
+    assert.ok(s.lon > 5.8 && s.lon < 15.1 && s.lat > 47.2 && s.lat < 55.1, s.id);
+    assert.ok([1, 2].includes(s.richtungen.length), s.id);
+    for (const r of s.richtungen) assert.ok(r.messungen.length && r.ziel && r.winkel >= 0 && r.winkel < 360, `${s.id} ${r.ziel}`);
+  }
+});
+
+test("Messungen: Werte in plausiblen Grenzen, Bezug passt zum Limit", () => {
+  for (const m of daten.messungen) {
+    const wo = `${m.richtung.stelle.id} ${m.jahr}`;
+    assert.ok(m.tempo > 40 && m.tempo < 180, wo);
+    assert.ok(["fest", "anlage", "zeitweise", "naesse"].includes(m.art), wo);
+    assert.equal(m.bezug, ["zeitweise", "naesse"].includes(m.art) ? null : m.limit ?? 130, wo);
+    assert.equal(m.ueber == null, m.bezug == null || m.unvollstaendig === 1, wo);
+    assert.equal(m.v85 == null, m.unvollstaendig === 1, wo);
+    if (m.v85 != null) assert.ok(m.v85 > m.tempo, wo);
+  }
+});
+
+test("Details: zu jeder Messung die Klassen, in der Datei ihrer Stelle", () => {
+  const dateien = new Map(daten.stellen.map((s) => [s.chunk, null]));
+  for (const n of dateien.keys()) dateien.set(n, lies(manifest.dateien.details.replace("{n}", n)).messungen);
+  for (const m of daten.messungen) {
+    const d = dateien.get(m.richtung.stelle.chunk)[m.index];
+    assert.equal(d.klassen.length, manifest.klassen.length);
+    assert.ok(d.limit_text && d.fahrzeuge_tag > 0);
+    assert.equal(Boolean(m.unvollstaendig), (d.hinweise ?? []).some((h) => h.includes("Fahrzeuge fehlen")));
+  }
+  const ordner = new URL("../../public/data/details/", import.meta.url);
+  assert.ok(existsSync(ordner) && readdirSync(ordner).length === dateien.size); // keine alten Reste
+});
