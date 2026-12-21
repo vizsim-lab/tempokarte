@@ -2,7 +2,7 @@ import { afterEach, test } from "node:test";
 import assert from "node:assert/strict";
 import {
   KENNZAHLEN, ansicht, auswertung, bezugText, entpacke, features, formatiere, limitText, monate, standardZustand,
-  stufe, stufenText, vergleichsJahr, zaehleStufen,
+  stufe, stufenTexte, vergleichsJahr, zaehleStufen,
 } from "../../js/data/modell.js";
 import { setzeSprache } from "../../js/sprache/texte.js";
 import { INDEX } from "./daten.js";
@@ -51,7 +51,7 @@ test("Auswertung: einfaches Mittel, unvollständige Verteilungen zählen nicht m
 test("Stufen: die Grenze gehört zur oberen Stufe", () => {
   const { stufen } = KENNZAHLEN.tempo;
   assert.deepEqual([99.9, 100, 129.9, 130, null].map((v) => stufe(v, stufen)), [0, 1, 3, 4, null]);
-  assert.deepEqual(stufenText("tempo"), ["unter 100 km/h", "100 bis unter 110 km/h", "110 bis unter 120 km/h", "120 bis unter 130 km/h", "ab 130 km/h"]);
+  assert.deepEqual(stufenTexte("tempo"), ["unter 100 km/h", "100 bis unter 110 km/h", "110 bis unter 120 km/h", "120 bis unter 130 km/h", "ab 130 km/h"]);
   assert.deepEqual(zaehleStufen(ansicht(daten, zustand({ kennzahl: "ueber" }))), { 0: 0, 1: 0, 2: 1, 3: 1, 4: 1, ohne: 2 });
 });
 

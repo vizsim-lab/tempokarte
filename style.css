@@ -783,6 +783,21 @@ body {
     display: none;
   }
 
+  /* Zugeklappt steht statt des Untertitels die Wahl der Ansicht: gleich hoch, und man sieht, dass es
+     mehr als Autobahnen gibt. */
+  .legend.collapsed .legend-subtext:has(~ .ansichten:not([hidden])) {
+    display: none;
+  }
+
+  .ansichten {
+    margin-top: 6px;
+  }
+
+  /* In der Stadt trägt der Streifen die Uhrzeit statt der Zähler */
+  .legend.collapsed[data-aktiv="stadt"] #feature-count-wrapper {
+    display: none;
+  }
+
   .legend-header .toggle-arrow.toggle-root {
     width: 20px;
     height: 20px;
@@ -906,8 +921,29 @@ body {
 
 /* ═════════════════════════ Tempokarte: eigene Bausteine ═════════════════════════ */
 
-/* Zugeklappt bleiben Titel und Zählerzeile stehen (Desktop wie Handy). */
-.legend.collapsed .legend-body > :not(#feature-count-wrapper) { display: none; }
+/* ───── Ansichten (main.js): Autobahnen | Straßen in … ─────
+   Bausteine mit data-nur gehören zu einer Ansicht, data-aktiv an der Legende nennt die offene. */
+.ansichten {
+  display: flex; gap: 2px; margin-top: 10px; padding: 3px;
+  border: 1px solid var(--ui-border); border-radius: 10px; background: var(--ui-hover); cursor: default;
+}
+.ansichten button {
+  flex: 1; padding: 5px 8px; border: 0; border-radius: 7px; background: transparent;
+  color: var(--ui-text-muted); font: inherit; font-size: 12.5px; font-weight: 600; white-space: nowrap; cursor: pointer;
+  transition: background-color .15s, color .15s;
+}
+.ansichten button:hover { color: var(--ui-text-strong); }
+.ansichten button.is-active { background: var(--ui-surface); color: var(--ui-accent); box-shadow: 0 1px 2px rgba(15, 23, 42, .16); }
+.ansichten button:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 1px; }
+.legend[data-aktiv="autobahn"] [data-nur="stadt"],
+.legend[data-aktiv="stadt"] [data-nur="autobahn"],
+.legend.laedt [data-nur],
+.legend:not(.laedt) .legend-laedt { display: none; }
+.legend-laedt { padding: 18px 0 8px; color: var(--ui-text-muted); }
+
+/* Zugeklappt bleiben Titel und Zählerzeile stehen (Desktop wie Handy), in der Stadt auch die Uhrzeit:
+   Wer sie verschiebt, will die Karte sehen. */
+.legend.collapsed .legend-body > :not(#feature-count-wrapper, #netz-stunde, .legend-laedt) { display: none; }
 .legend-body > #feature-count-wrapper { margin-top: 12px; }
 [hidden] { display: none !important; }
 .nur-vorlesen {
@@ -955,6 +991,17 @@ body {
 .zh-links { fill: #73abf7; }
 .zh-pfeil { fill: none; stroke: var(--ui-text-muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
+.zh-strasse--breit { stroke-width: 16; }
+.zh-hin { stroke: #17549e; stroke-width: 5; }
+.zh-her { stroke: #73abf7; stroke-width: 5; }
+
+/* Uhrzeit: Regler über die ganze Breite, die Skala darunter nennt Stundengrenzen */
+.legend input#stunde { display: block; width: 100%; margin: 8px 0 4px; }
+.legend input#stunde::-webkit-slider-thumb { border-color: var(--ui-accent); }
+.legend input#stunde::-moz-range-thumb { border-color: var(--ui-accent); }
+#stunde-wert { font-variant-numeric: tabular-nums; }
+.stunde-skala { display: flex; justify-content: space-between; color: var(--ui-text-muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+
 /* ───── Tempolimit als Verkehrszeichen (js/ui/schild.js) ───── */
 .schild {
   display: inline-flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box;
@@ -969,6 +1016,7 @@ body {
 }
 .schild--zeitweise { border-color: #c1121f; border-style: dotted; }
 .schild--zeitweise svg { width: 14px; height: 14px; fill: none; stroke: #374151; stroke-width: 2.4; stroke-linecap: round; }
+.schild--unbekannt { border: 1.5px dashed #9ca3af; color: var(--ui-text-muted); }
 .schild--gross { width: 44px; height: 44px; border-width: 5px; font-size: 17px; }
 .schild--gross.schild--ohne { border-width: 1.5px; }
 .schild--gross.schild--zeitweise svg { width: 24px; height: 24px; }
@@ -990,7 +1038,7 @@ body {
 .sp-mittel { fill: #111827; stroke: #fff; stroke-width: 1.5; }
 
 /* Zeitraum: zwei Regler übereinander auf einer Schiene */
-.filter-jahre .legend-section-title { margin: 0; }
+.filter-jahre .legend-section-title, .legend-section .row > .legend-section-title { margin: 0; }
 .doppelregler { position: relative; height: 22px; margin: 2px 0; }
 .doppelregler input[type="range"] {
   position: absolute; left: 0; top: 2px; width: 100%; margin: 6px 0 2px;
@@ -1083,6 +1131,24 @@ body {
 .vt-i { display: inline-block; width: 10px; height: 10px; margin: 0 6px -1px 0; border-radius: 2px; background: #3987e5; }
 .vt-i.is-ueber { background: #d96a1d; }
 .vt-i.is-vergleich { height: 0; width: 14px; margin-bottom: 4px; border-radius: 0; border-top: 2px solid #374151; background: none; }
+/* Tagesverlauf eines Straßenabschnitts (tagesgang in js/ui/diagramme.js) */
+.tg-wahl { fill: #e6edf8; }
+.tg-linie { fill: none; stroke: #73abf7; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.tg-linie.is-v85 { stroke: #17549e; }
+.tg-punkt { fill: #73abf7; stroke: #fff; stroke-width: .8; }
+.tg-punkt.is-v85 { fill: #17549e; }
+.tg-punkt.is-ueber { fill: #d96a1d; }
+path.vt-limit { fill: none; }
+.vt-i.is-linie { width: 14px; height: 3px; margin-bottom: 3px; background: #73abf7; }
+.vt-i.is-linie.is-v85 { background: #17549e; }
+.vt-i.is-punkt { width: 8px; height: 8px; border-radius: 50%; background: #d96a1d; }
+.vt-i.is-limit { height: 0; width: 14px; margin-bottom: 4px; border-radius: 0; border-top: 1.5px dashed #111827; background: none; }
+.abschnitt-stunden { margin-top: 10px; }
+.abschnitt-stunden summary { color: var(--ui-accent); cursor: pointer; }
+.abschnitt-stunden .detail-tabelle { margin-top: 6px; }
+.abschnitt-stunden .detail-tabelle :is(th, td):nth-child(2) { text-align: right; }
+.abschnitt-stunden tr.is-aktiv { background: rgba(29, 78, 216, .1); font-weight: 600; }
+.detail-held .pop-hero.is-leer { font-size: 17px; color: var(--ui-text-muted); }
 .tg-tooltip {
   position: absolute; top: 24px; pointer-events: none; min-width: 96px;
   padding: 5px 8px; border-radius: 6px; background: #111827; color: #fff; font-size: 11px; line-height: 1.45;

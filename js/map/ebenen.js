@@ -4,6 +4,7 @@
 import { Popup } from "../lib/maplibre.js";
 import { formatiere, kennzahlName, limitText } from "../data/modell.js";
 import { t } from "../sprache/texte.js";
+import { esc } from "../utils/html.js";
 import { achse, fahrtrichtung, haelfte } from "./achsen.js";
 import { NENNGROESSE } from "./symbole.js";
 
@@ -23,6 +24,7 @@ export function halbmesser(zoom, alt = false) {
   return (d / 2) * (alt ? ALT : 1);
 }
 
+/** Quellen und Ebenen anlegen, noch unsichtbar (zeigeStellen). */
 export function fuegeEbenenHinzu(map) {
   map.addSource("stellen", { type: "geojson", data: LEER });
   map.addSource("auswahl", { type: "geojson", data: LEER });
@@ -30,6 +32,7 @@ export function fuegeEbenenHinzu(map) {
     id: "auswahl-ring",
     type: "circle",
     source: "auswahl",
+    layout: { visibility: "none" },
     paint: {
       "circle-color": "rgba(17, 24, 39, 0.14)",
       "circle-radius": ["interpolate", ["linear"], ["zoom"], ...DURCHMESSER.flatMap(([z, d]) => [z, d / 2 + 5])],
@@ -42,6 +45,7 @@ export function fuegeEbenenHinzu(map) {
     type: "symbol",
     source: "stellen",
     layout: {
+      visibility: "none",
       "icon-image": ["step", ["zoom"], ["concat", "k:", ["get", "z"]], WECHSEL, ["concat", "g:", ["get", "z"]]],
       "icon-size": GROESSE,
       "icon-rotate": ["get", "w"],
@@ -58,6 +62,7 @@ export function fuegeEbenenHinzu(map) {
     source: "stellen",
     minzoom: 8.5,
     layout: {
+      visibility: "none",
       "text-field": ["format", ["get", "name"], {}, "\n", {}, ["get", "limit"], { "font-scale": 0.88, "text-color": "#6b7280" }],
       "text-font": ["Noto Sans Regular"],
       "text-size": 12,
@@ -67,6 +72,10 @@ export function fuegeEbenenHinzu(map) {
     },
     paint: { "text-color": "#1f2937", "text-halo-color": "#ffffff", "text-halo-width": 1.4 },
   });
+}
+
+export function zeigeStellen(map, an) {
+  for (const id of ["auswahl-ring", "stellen", "stellen-name"]) map.setLayoutProperty(id, "visibility", an ? "visible" : "none");
 }
 
 export const setzeStellen = (map, sammlung) => map.getSource("stellen")?.setData(sammlung);
@@ -129,8 +138,6 @@ export function treffer(map, punkt, daten, winkelVon) {
   return null;
 }
 
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-
 /** Kärtchen: beide Richtungen untereinander, die unter der Maus hervorgehoben. */
 function kaertchen({ stelle, richtung }, gibEintrag, kennzahl) {
   const zeilen = stelle.richtungen.map((r) => {
@@ -149,13 +156,13 @@ function kaertchen({ stelle, richtung }, gibEintrag, kennzahl) {
 /**
  * EIN Kärtchen unter der Maus – nur mit Maus: Auf Touch-Geräten (hover: none) käme es beim Antippen
  * und bliebe neben dem Sheet stehen, das dasselbe zeigt. `gibRand(punkt)`: verdeckte Ränder
- * (js/ui/platz.js), damit es sich zur freien Seite öffnet.
+ * (js/ui/platz.js), damit es sich zur freien Seite öffnet. `aktiv()`: Ist diese Ansicht offen?
  */
-export function bindeHover(map, { daten, winkelVon, gibEintrag, gibKennzahl, gibRand }) {
+export function bindeHover(map, { daten, winkelVon, aktiv, gibEintrag, gibKennzahl, gibRand }) {
   const popup = new Popup({ closeButton: false, closeOnClick: false, maxWidth: "290px", offset: 14 });
   const ohneHover = window.matchMedia("(hover: none)");
   map.on("mousemove", (e) => {
-    if (ohneHover.matches) return;
+    if (!aktiv() || ohneHover.matches) return;
     const ziel = treffer(map, e.point, daten, winkelVon);
     map.getCanvas().style.cursor = ziel ? "pointer" : "";
     if (!ziel) { popup.remove(); return; }

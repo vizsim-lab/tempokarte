@@ -1,5 +1,17 @@
 # Was die Karte zeigt
 
+Zwei Ansichten, die nie zusammen zu sehen sind, weil sie Verschiedenes messen:
+
+- **Autobahnen:** das Tempo der Pkw, Krafträder und Lieferwagen an festen Punkten, Mittel über Tag und
+  Nacht.
+- **Straßen in Berlin:** das Reisetempo von Uber-Fahrten über ganze Straßenabschnitte, je Stunde des
+  Tages. Halte an Ampeln und Stau stecken darin.
+
+Ein Mittel von 35 km/h auf einem Berliner Abschnitt und eins von 124 km/h an einer Zählstelle sagen nicht
+dasselbe über die Fahrer: Wer an der Ampel steht und dann 50 fährt, kommt im Abschnitt auf viel weniger.
+
+# Autobahnen
+
 ## Kennzahlen
 
 | Kennzahl | Bedeutung | Woher |
@@ -101,3 +113,62 @@ Einzelheiten im Kopf von
 - **Ballungsraum** fehlt in den Tabellen 2012 bis 2014 und kommt aus dem nächstgelegenen Jahr derselben
   Stelle.
 - **Ausgewertete Monate** unterscheiden sich je Stelle und Jahr. Die Detailansicht nennt sie.
+
+# Straßen in Berlin
+
+Quelle ist Uber Movement: Tempo der Fahrten mit Uber je Straßenabschnitt, Fahrtrichtung und Stunde des
+Tages, über alle Tage von April bis Juni 2019. In Deutschland gab es diese Daten nur für Berlin, der
+Dienst ist abgeschaltet.
+
+## Kennzahlen
+
+| Kennzahl | Bedeutung | Woher |
+|---|---|---|
+| mittleres Tempo | Durchschnitt der Fahrten über den ganzen Abschnitt | aus der Datei |
+| V85 | 85 % der Fahrten waren im Schnitt über den Abschnitt höchstens so schnell | aus der Datei |
+| V85 über Limit | V85 minus Tempolimit dieser Stunde; blau = nicht darüber, orange = darüber | gerechnet |
+
+**Liegt das V85 über dem Limit,** dann waren mindestens 15 % der Fahrten im Schnitt über den ganzen
+Abschnitt schneller als erlaubt. Umgekehrt heißt ein V85 unter dem Limit nicht, dass sich alle daran
+halten: Wer an der Ampel wartet und danach zu schnell fährt, fällt hier nicht auf.
+
+**Es gibt keinen Wert für den ganzen Tag.** Die Quelle nennt nicht, wie viele Fahrten hinter einem Wert
+stehen, und ohne diese Zahl lassen sich 24 Stundenmittel nicht zusammenfassen. Darum steht über allem der
+Regler für die Uhrzeit.
+
+## Linien
+
+Jede Linie ist eine Fahrtrichtung und liegt auf ihrer Straßenseite; Einbahnstraßen und die Fahrbahnen
+geteilter Straßen liegen auf ihrer eigenen Mitte. Dünn und grau ist ein Abschnitt, für den es in dieser
+Stunde zu wenige Fahrten gab. Am dichtesten ist das Netz um Mitternacht (80 % der Abschnitte), am
+dünnsten um 6 Uhr (47 %).
+
+## Tempolimits
+
+Die Limits stehen nicht in der Quelle. Sie kommen wie die Straßennamen aus OpenStreetMap, und zwar mit dem
+Stand vom 1. Januar 2020. Limits von heute wären falsch: Allein im September 2025 hat der Senat
+[beschlossen](https://www.berlin.de/rbmskzl/aktuelles/pressemitteilungen/2025/pressemitteilung.1594380.php),
+an 23 Abschnitten von Hauptstraßen tagsüber wieder Tempo 50 anzuordnen.
+
+- **Limits mit Uhrzeit** („30 von 22 bis 6 Uhr“) gelten in der Karte für genau diese Stunden. Derselbe
+  Abschnitt zählt dann nachts zu Tempo 30 und tags zu Tempo 50.
+- **Limits an bestimmten Wochentagen oder bei Nässe** lassen sich mit Werten über alle Tage nicht
+  vergleichen. Solche Abschnitte stehen unter „Limit nur zeitweise“ und bekommen kein „V85 über Limit“.
+- **„Limit unbekannt“** heißt: In OpenStreetMap stand damals keins. Das ist nicht dasselbe wie „ohne
+  Limit“ und wird nicht ergänzt, auch nicht mit der Regel „innerorts 50“.
+
+## Auswertung je Tempolimit
+
+Mittel der Abschnitte im Ausschnitt, gewichtet nach ihrer Länge: Jeder Meter Straße zählt gleich, nicht
+jede Fahrt. Der Strich zeigt die mittleren 80 % der Straßenlänge. Kilometer zählen je Fahrtrichtung.
+
+## Was sich daraus nicht ablesen lässt
+
+- **Uber-Fahrten sind keine Stichprobe aller Fahrten.** Am Steuer sitzen Fahrer im Dienst von Uber, und
+  Wohnstraßen am Stadtrand fehlen meist ganz.
+- **Wer die Stunden vergleicht, vergleicht verschiedene Straßen,** weil nicht jeder Abschnitt zu jeder
+  Stunde gemessen ist. Für ein einzelnes Stück Straße zeigt das der Tagesverlauf in der Seitenleiste. Auf den
+  12.856 Abschnitten mit Werten rund um die Uhr steigt das Mittel von 39,7 km/h (15 bis 16 Uhr) auf
+  48,4 km/h (5 bis 6 Uhr).
+- **Mit den Autobahnen lässt sich nichts vergleichen,** auch nicht auf der A 100: dort das Tempo am
+  Querschnitt, hier das Reisetempo über einen Abschnitt.

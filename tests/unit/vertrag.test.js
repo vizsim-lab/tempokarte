@@ -4,11 +4,14 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { ansicht, auswertung, entpacke, standardZustand } from "../../js/data/modell.js";
+import { KLASSEN, STUNDEN, entpacke as entpackeNetz, zeitraumText } from "../../js/data/netz.js";
 
 const lies = (pfad) => JSON.parse(readFileSync(new URL(`../../public/data/${pfad}`, import.meta.url)));
 const manifest = lies("manifest.json");
 const index = lies(manifest.dateien.index);
 const daten = entpacke(index);
+const messstellen = manifest.quellen.filter((q) => q.familie !== "strecke");
+const netze = manifest.quellen.filter((q) => q.familie === "strecke");
 
 const mittelJeLimit = (jahr) => {
   const zustand = { ...standardZustand(daten), jahre: [jahr, jahr] };
@@ -38,10 +41,12 @@ test("Kontrolle: 2010 je Limit wie in Tabelle 2 des BASt-Berichts (September 201
 
 test("Manifest: Quellen mit Lizenz oder Herausgabe, Umfang wie in index.json", () => {
   assert.match(manifest.erzeugt, /^\d{4}-\d{2}-\d{2}$/);
-  assert.deepEqual(manifest.quellen.map((q) => q.code), index.quellen);
   for (const q of manifest.quellen) {
     assert.ok(Boolean(q.lizenz) !== Boolean(q.ohne_lizenz), q.code);
     assert.match(q.portal, /^https:\/\//);
+  }
+  assert.deepEqual(messstellen.map((q) => q.code), index.quellen);
+  for (const q of messstellen) {
     const stellen = daten.stellen.filter((s) => s.quelle === q.code);
     assert.equal(stellen.length, q.stellen);
     assert.equal(stellen.flatMap((s) => s.richtungen.flatMap((r) => r.messungen)).length, q.messungen);
@@ -80,4 +85,31 @@ test("Details: zu jeder Messung die Klassen, in der Datei ihrer Stelle", () => {
   }
   const ordner = new URL("../../public/data/details/", import.meta.url);
   assert.ok(existsSync(ordner) && readdirSync(ordner).length === dateien.size); // keine alten Reste
+});
+
+test("Straßennetze: Umfang wie im Manifest, Verlauf und Werte plausibel", () => {
+  for (const q of netze) {
+    const netz = entpackeNetz(lies(q.datei));
+    assert.equal(netz.n, q.abschnitte);
+    assert.ok(Math.abs(netz.laenge.reduce((a, b) => a + b, 0) / 1000 - q.kilometer) < 2);
+    assert.equal(new Set(netz.ids).size, netz.n); // stecken in geteilten Links
+    assert.match(q.osm_stand, /^\d{4}-\d{2}-\d{2}$/);
+    assert.match(zeitraumText(q.zeitraum), /^\p{L}+ bis \p{L}+ \d{4}$/u);
+    for (const [i, [lon, lat]] of netz.mitte.entries()) {
+      assert.ok(lon > 5.8 && lon < 15.1 && lat > 47.2 && lat < 55.1, netz.ids[i]);
+      assert.ok(netz.linien[i].length > 1 && KLASSEN.includes(netz.klasse[i]), netz.ids[i]);
+      assert.ok(netz.mittel.subarray(i * STUNDEN, (i + 1) * STUNDEN).some((v) => v > 0), netz.ids[i]);
+    }
+    let v85Kleiner = 0; // bei wenigen, schiefen Fahrten möglich
+    netz.mittel.forEach((m, k) => {
+      assert.equal(m > 0, netz.v85[k] > 0); // beide oder keins
+      assert.ok(m < 200 && netz.v85[k] < 200);
+      v85Kleiner += netz.v85[k] < m;
+    });
+    assert.ok(v85Kleiner < 0.001 * netz.mittel.length);
+    const ohneLimit = netz.regel.filter((r) => r.gruppen.includes("unbekannt")).length;
+    assert.ok(ohneLimit < 0.5 * netz.n, "die meisten Abschnitte haben ein Limit");
+  }
+  const ordner = new URL("../../public/data/strecke/", import.meta.url);
+  assert.deepEqual(existsSync(ordner) ? readdirSync(ordner).sort() : [], netze.map((q) => q.datei.split("/")[1]).sort());
 });

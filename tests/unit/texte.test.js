@@ -24,7 +24,7 @@ test("index.html: jeder Schlüssel ist da, und der deutsche Text steht schon im 
 });
 
 test("jeder Schlüssel wird benutzt", () => {
-  const code = ["main.js", "index.html", ...["data", "map", "sprache", "ui", "utils"].flatMap((o) =>
+  const code = ["main.js", "index.html", ...["ansicht", "data", "map", "sprache", "ui", "utils"].flatMap((o) =>
     readdirSync(new URL(`../../js/${o}/`, import.meta.url)).filter((f) => f !== "texte.js").map((f) => `js/${o}/${f}`))].map(lies).join("\n");
   // zusammengesetzte Schlüssel: t(`strecke.${k}.${w}`) und ähnliche
   const vorsilben = [...code.matchAll(/[t(,"]\(?`([a-z_.]+)\$\{/g)].map((m) => m[1]);

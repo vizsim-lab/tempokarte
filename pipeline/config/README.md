@@ -29,8 +29,13 @@ Was verschieden gemessen wird, steht in verschiedenen Familien und wird nie zusa
   umnummerieren.
 - **`status`:** `live` = in der Karte, `research` = vorgemerkt, `blocked` = nicht nutzbar.
 - **Quellen in der Karte** brauchen `adapter`, `name`, `traeger`, `titel`, `herausgeber`, `art`,
-  `fahrzeuge`, `weg`, `portal` und genau eine Lizenzangabe (unten). Weitere Felder bestimmt der
-  Adapter, bei der BASt etwa `dateien`, `limits`, `lkw_ueberholverbot` und `kontrolle`.
+  `fahrzeuge`, `weg`, `portal` und genau eine Lizenzangabe (unten). Schreibt die Lizenz einen Wortlaut
+  für die Quellenangabe vor, steht er unter `nennung`. Weitere Felder bestimmt der Adapter, bei der
+  BASt etwa `dateien`, `limits`, `lkw_ueberholverbot` und `kontrolle`.
+- **Straßennetze** (`strecke`) brauchen dazu `ort`, `zeitraum` als Quartal („2019-Q2“) und unter `dateien`
+  die `werte` und einen OSM-Abzug `osm` aus der Zeit der Fahrten mit seinem `stand`.
+  `verlauf_mindestens` (0 bis 1): So viele Abschnitte müssen im Abzug einen Verlauf haben, sonst bricht
+  der Bau ab.
 - **Vorgemerkte Quellen** brauchen `name`, `traeger`, `was`, `umfang`, `lizenz_stand`, `links`,
   `notiz` (was als Nächstes zu tun ist) und `geprueft`.
 - **Lizenz:** entweder `lizenz` und `lizenz_url` – oder, wenn eine öffentliche Stelle die Werte ohne

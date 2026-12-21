@@ -4,8 +4,11 @@ Aufbau (Vertrag mit js/data/modell.js und js/ui/detail.js, geprüft in tests/uni
 `VERSION` erhöhen, wenn sich Felder ändern):
 
 - `manifest.json`: `version`, `erzeugt`, `klassen` (Untergrenzen in km/h), `dateien`, `quellen`
-  (Name, Träger, Fahrzeuggruppe, Lizenz oder `ohne_lizenz`, Hinweise, Umfang, `herkunft` je Jahr)
-- `index.json`: drei Tabellen (`felder` + `werte`), die über Zeilennummern aufeinander zeigen:
+  (`familie`, Name, Träger, Fahrzeuggruppe, Lizenz oder `ohne_lizenz`, vorgeschriebene `nennung`,
+  Hinweise, Umfang; bei Messstellen `herkunft` je Jahr, bei Fahrten über Abschnitte `datei`, `ort`,
+  `zeitraum` und `osm_stand` = Stand von Straßennamen und Limits)
+- `index.json`: die Messstellen, drei Tabellen (`felder` + `werte`), die über Zeilennummern
+  aufeinander zeigen:
   - `stellen`: `quelle` = Zeile in `quellen`, `chunk` = Nummer der Datei in details/
   - `richtungen`: `stelle`; `winkel` = ungefähre Fahrtrichtung in Grad ab Norden
     (tempokarte.richtung), `zaehlkarte` = Kennung derselben Richtung in der Zählkarte
@@ -15,11 +18,13 @@ Aufbau (Vertrag mit js/data/modell.js und js/ui/detail.js, geprüft in tests/uni
     Fahrzeuge fehlen – solche Messungen zählen in keinem Mittelwert mit
 - `details/NN.json`: je Messung (Schlüssel = Zeile in `messungen`) die Klassen und alles, was nur
   die Detailansicht zeigt
+- `strecke/<code>.json`: ein Netz aus Abschnitten mit Werten je Stunde (Aufbau: netzdatei.py)
 """
 
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from collections import defaultdict
 from dataclasses import dataclass, field
@@ -27,15 +32,15 @@ from datetime import date
 from pathlib import Path
 from statistics import fmean
 
-from tempokarte import kennwerte
-from tempokarte.adapters import bast_tempo
+from tempokarte import kennwerte, netzdatei
+from tempokarte.adapters import bast_tempo, uber_movement
 from tempokarte.config import Pfade, quellen
 from tempokarte.lizenz import lizenz
-from tempokarte.modell import Bestand, Messung, Stelle
+from tempokarte.modell import Bestand, Messung, Netz, Stelle
 
-VERSION = 1
+VERSION = 2
 STELLEN_JE_DATEI = 40
-ADAPTER = {"bast_tempo": bast_tempo}
+ADAPTER = {"bast_tempo": bast_tempo, "uber_movement": uber_movement}
 STELLEN = ("id", "quelle", "kennung", "name", "strasse", "land", "lon", "lat", "chunk")
 RICHTUNGEN = ("stelle", "ziel", "nahziel", "winkel", "zaehlkarte")
 MESSUNGEN = ("richtung", "jahr", "limit", "art", "zusatz", "tempo", "v85", "ueber", "bezug",
@@ -47,6 +52,7 @@ class Bau:
     manifest: dict
     index: dict
     details: dict[int, dict]
+    netze: dict[str, dict] = field(default_factory=dict)  # Code -> Inhalt von strecke/<code>.json
     protokoll: list[str] = field(default_factory=list)
 
 
@@ -107,17 +113,35 @@ def pruefe_kontrolle(q: dict, bestand: Bestand) -> list[str]:
     return log
 
 
-def _quelle(q: dict, bestand: Bestand) -> dict:
-    messungen = [m for s in bestand.stellen for r in s.richtungen for m in r.messungen]
+def _quelle(q: dict) -> dict:
+    """Was die Karte über jede Quelle weiß, gleich welcher Familie."""
     return {
         "code": q["code"], "familie": q["familie"], "name": q["name"], "traeger": q["traeger"],
         "titel": q["titel"], "herausgeber": q["herausgeber"],
         "art": " ".join(q["art"].split()), "fahrzeuge": q["fahrzeuge"],
         "weg": " ".join(q["weg"].split()), "portal": q["portal"], **lizenz(q),
+        **({"nennung": q["nennung"]} if "nennung" in q else {}),
         "hinweise": [" ".join(h.split()) for h in q.get("hinweise", [])],
-        "herkunft": {str(j): d["herkunft"] for j, d in q.get("dateien", {}).items()},
+    }
+
+
+def _umfang_stellen(q: dict, bestand: Bestand) -> dict:
+    messungen = [m for s in bestand.stellen for r in s.richtungen for m in r.messungen]
+    return {
+        "herkunft": {str(j): d["herkunft"] for j, d in q["dateien"].items()},
         "stellen": len(bestand.stellen), "messungen": len(messungen),
         "jahre": sorted({m.jahr for m in messungen}),
+    }
+
+
+def _umfang_netz(q: dict, netz: Netz) -> dict:
+    if not re.fullmatch(r"\d{4}-Q[1-4]", q["zeitraum"]):
+        raise ValueError(f"{q['code']}: `zeitraum` muss ein Quartal sein, etwa 2019-Q2")
+    return {
+        "datei": f"strecke/{q['code']}.json", "ort": q["ort"], "zeitraum": q["zeitraum"],
+        "osm_stand": str(q["dateien"]["osm"]["stand"]),
+        "abschnitte": len(netz.abschnitte),
+        "kilometer": round(sum(netzdatei.meter(a.linie) for a in netz.abschnitte) / 1000),
     }
 
 
@@ -128,13 +152,22 @@ def baue(pfade: Pfade | None = None, *, datum: str | None = None,
     protokoll, liste = [], []
     stellen, richtungen, messungen = [], [], []
     details: dict[int, dict] = defaultdict(dict)
-    for nr, (code, q) in enumerate(alle.items()):
-        bestand = ADAPTER[q["adapter"]].lese(q, pfade)
-        protokoll += [f"{code}: {z}" for z in bestand.bericht + pruefe_kontrolle(q, bestand)]
-        liste.append(_quelle(q, bestand))
-        for s in bestand.stellen:
+    netze: dict[str, dict] = {}
+    codes: list[str] = []  # Quellen mit Messstellen, in der Reihenfolge von `stellen.quelle`
+    for code, q in alle.items():
+        inhalt = ADAPTER[q["adapter"]].lese(q, pfade)
+        protokoll += [f"{code}: {z}" for z in inhalt.bericht]
+        if isinstance(inhalt, Netz):
+            liste.append(_quelle(q) | _umfang_netz(q, inhalt))
+            netze[code] = {"version": VERSION, **netzdatei.spalten(inhalt)}
+            continue
+        protokoll += [f"{code}: {z}" for z in pruefe_kontrolle(q, inhalt)]
+        liste.append(_quelle(q) | _umfang_stellen(q, inhalt))
+        codes.append(code)
+        for s in inhalt.stellen:
             chunk = len(stellen) // STELLEN_JE_DATEI
-            stellen.append([s.id, nr, s.kennung, s.name, s.strasse, s.land, s.lon, s.lat, chunk])
+            stellen.append([s.id, len(codes) - 1, s.kennung, s.name, s.strasse, s.land, s.lon,
+                            s.lat, chunk])
             for r in s.richtungen:
                 richtungen.append([len(stellen) - 1, r.ziel, r.nahziel, r.winkel,
                                    s.verweise.get(r.ziel)])
@@ -147,12 +180,12 @@ def baue(pfade: Pfade | None = None, *, datum: str | None = None,
         "dateien": {"index": "index.json", "details": "details/{n}.json"}, "quellen": liste,
     }
     index = {
-        "version": VERSION, "quellen": list(alle),
+        "version": VERSION, "quellen": codes,
         "stellen": {"felder": list(STELLEN), "werte": stellen},
         "richtungen": {"felder": list(RICHTUNGEN), "werte": richtungen},
         "messungen": {"felder": list(MESSUNGEN), "werte": messungen},
     }
-    return Bau(manifest, index, dict(details), protokoll)
+    return Bau(manifest, index, dict(details), netze, protokoll)
 
 
 def _json(x) -> str:
@@ -172,10 +205,19 @@ def index_text(index: dict) -> str:
     return "{\n" + ",\n".join(teile) + "\n}\n"
 
 
+def netz_text(netz: dict) -> str:
+    """Eine Zeile je Spalte, die Verläufe je Abschnitt."""
+    teile = [f'"{k}":' + ("[\n" + ",\n".join(_json(x) for x in v) + "\n]" if k == "linien"
+                          else _json(v)) for k, v in netz.items()]
+    return "{\n" + ",\n".join(teile) + "\n}\n"
+
+
 def schreibe(bau: Bau, ziel: Path) -> list[Path]:
-    details = ziel / "details"
-    shutil.rmtree(details, ignore_errors=True)
-    details.mkdir(parents=True)
+    details, strecke = ziel / "details", ziel / "strecke"
+    for ordner, inhalt in ((details, bau.details), (strecke, bau.netze)):
+        shutil.rmtree(ordner, ignore_errors=True)
+        if inhalt:
+            ordner.mkdir(parents=True)
     dateien = {
         ziel / "manifest.json": json.dumps(bau.manifest, ensure_ascii=False, indent=1) + "\n",
         ziel / "index.json": index_text(bau.index),
@@ -183,6 +225,8 @@ def schreibe(bau: Bau, ziel: Path) -> list[Path]:
     for n, d in sorted(bau.details.items()):
         zeilen = ",\n".join(f'"{k}":{_json(v)}' for k, v in d.items())
         dateien[details / f"{n}.json"] = '{"messungen":{\n' + zeilen + "\n}}\n"
+    for code, netz in bau.netze.items():
+        dateien[strecke / f"{code}.json"] = netz_text(netz)
     for pfad, inhalt in dateien.items():
         pfad.write_text(inhalt, encoding="utf-8")
     return list(dateien)

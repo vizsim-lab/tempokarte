@@ -6,11 +6,11 @@
 import { ladeDetails } from "../data/laden.js";
 import { RICHTGESCHWINDIGKEIT, bezugText, formatiere, limitText, monate, vergleichsJahr } from "../data/modell.js";
 import { prozent, t, zahl } from "../sprache/texte.js";
+import { esc } from "../utils/html.js";
 import { VT, anteile, verteilung } from "./diagramme.js";
 import { lizenzHtml, ohneLizenzHtml } from "./lizenz.js";
 import { schild } from "./schild.js";
 
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const ZAEHLKARTE = "https://vizsim-lab.github.io/zaehlkarte/";
 
 export function erstelleDetail({ manifest, beiSchliessen, beiWechsel }) {

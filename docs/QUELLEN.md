@@ -18,20 +18,30 @@ ohne Lizenz. Für 2015 bis 2023 gibt es laut BASt keine solche Auswertung. Eigen
 Wie die BASt die Stellen für 2010–2014 ausgewählt und ihre Werte auf das Netz hochgerechnet hat, steht in
 [ihrem Bericht von 2016](https://opus4.hbz-nrw.de/opus45-bast/files/2612/Geschwindigkeiten-BAB-2010-2014.pdf.pdf).
 
+**Uber Movement, Berlin** (2. Quartal 2019, FCD): mittleres Tempo und V85 je Straßenabschnitt,
+Fahrtrichtung und Stunde des Tages. Die Datei hat 550.333 Werte für 34.697 Abschnitte. Der Dienst ist
+abgeschaltet, sie stammt aus dem Archiv der
+[Unfallkarte](https://github.com/vizsim/unfallkarte/blob/main/pipeline/src/unfallkarte/uber.py). Lizenz ist
+CC BY-NC 3.0 US, so steht es in Ubers eigenem Werkzeug für diese Daten, dem npm-Paket
+[movement-data-toolkit](https://www.npmjs.com/package/movement-data-toolkit). Verlauf, Straßennamen und Limits
+kommen aus OpenStreetMap mit dem Stand vom 1. Januar 2020
+([Abzug von Geofabrik](https://download.geofabrik.de/europe/germany/berlin.html), ODbL). Was die Werte sagen
+und was nicht: [KARTE.md](KARTE.md#straßen-in-berlin).
+
 ## Als Nächstes
 
 | Quelle | Was gemessen wird | Umfang | Lizenz | Was fehlt |
 |---|---|---|---|---|
 | [Berlin](https://daten.berlin.de/datensaetze/verkehrsdetektion-berlin), Verkehrsdetektion | Stundenmittel für Kfz, Pkw, Lkw | rund 290 Querschnitte, 2015 bis Juni 2025 | dl-de/by-2-0 | Leser aus der Zählkarte um das Tempo ergänzen; keine Verteilung, also kein V85; Limit aus dem [Datensatz der Stadt](https://daten.berlin.de/datensaetze/tempolimits-wfs-08198ab7) (dl-de/zero-2-0) |
-| [Berlin, Uber-Fahrten](https://github.com/vizsim/unfallkarte/blob/main/pipeline/src/unfallkarte/uber.py) (FCD) | Mittel je Abschnitt, Richtung und Stunde, V85 in der Rohdatei | 33.480 Abschnitte, 2. Quartal 2019 | CC BY-NC 4.0 | eigene Familie „Strecke“ mit Regler für die Uhrzeit; Kacheln gibt es in der Unfallkarte |
 | [Berlin zählt Mobilität](https://berlin-zaehlt.de/csv/), Telraam | je Stunde V85 und Pkw je 10-km/h-Klasse | private Kamerazähler, seit 2021 | CC BY 4.0 | neuer Leser; nur als „geschätzt“ |
 | [Moers](https://www.offenesdatenportal.de/dataset/verkehrszahlung-in-moers-2021), Seitenradar | jedes Fahrzeug, Limit im Dateinamen | rund 540 Tage an 140 Stellen, 2010–2022 | dl-de/zero-2-0 | Leser aus der Zählkarte um das Tempo ergänzen |
 | [Olpe](https://opendata.olpe.de/dataset/?q=Verkehrsmessung), Radar | jedes Fahrzeug mit Klasse und Richtung | 13 Messungen, 2025–2026 | dl-de/by-2-0, eine CC BY 4.0 | ebenso; Limit aus OpenStreetMap |
-| [Lkw-FCD 2019](https://zenodo.org/records/18978058) | Reisezeit von Lkw je Autobahnabschnitt | alle Autobahnen, 1,2 GB | CC BY 4.0 | eigene Familie „Strecke“, neuer Leser |
+| [Lkw-FCD 2019](https://zenodo.org/records/18978058) | Reisezeit von Lkw je Autobahnabschnitt | alle Autobahnen, 1,2 GB | CC BY 4.0 | neuer Leser; Werte alle 10 Minuten statt je Stunde |
 
-**Berlin zuerst:** Dort haben drei Quellen unabhängig voneinander gemessen, und die Stadt veröffentlicht
-ihre Tempolimits. Verkehrsdetektion und Uber überschneiden sich im 2. Quartal 2019. So lässt sich prüfen,
-wie weit Reisetempo und Punktmessung an derselben Stelle auseinanderliegen.
+**Berlin zuerst:** Dort haben drei Quellen unabhängig voneinander gemessen. Verkehrsdetektion und Uber
+überschneiden sich im 2. Quartal 2019. So lässt sich prüfen, wie weit Reisetempo und Punktmessung an
+derselben Stelle auseinanderliegen. Die Tempolimits der Stadt gelten für heute und passen damit zu den
+neueren Werten der Detektoren, nicht zu den Fahrten von 2019.
 
 **Telraam** ist die einzige offene Quelle mit einer Verteilung an gewöhnlichen Stadtstraßen. Das Tempo
 ist aus der angenommenen Fahrzeuglänge geschätzt und liegt nach
@@ -55,7 +65,7 @@ wird nie gemischt.
 |---|---|---|
 | [Lkw-Reisezeiten 2019](https://zenodo.org/records/18978058), Uni Wuppertal mit Daten des ADAC ([Aufsatz](https://pmc.ncbi.nlm.nih.gov/articles/PMC13069021/)) | Reisezeit von Lkw über 7,5 t je Abschnitt, alle 10 Minuten, werktags 4–20 Uhr, mit Geometrie | **ja, CC BY 4.0** – sagt aber nichts über Pkw und Tempolimits |
 | [enviroCar](https://opendata.stadt-muenster.de/dataset/envirocar-fahrzeug-sensordaten-und-fahrtstrecken) | einzelne Fahrten Freiwilliger mit Tempo aus dem Auto, seit 2013 | ja, ODbL – aber keine Stichprobe, je Abschnitt nur einzelne Personen |
-| [Uber Movement Berlin](https://github.com/vizsim/unfallkarte/blob/main/pipeline/src/unfallkarte/uber.py) | Tempo je Straßenabschnitt und Stunde des Tages, 2. Quartal 2019, archiviert in der Unfallkarte | **ja, CC BY-NC 4.0** – solange die Karte nicht kommerziell ist, und ohne Export |
+| [Uber Movement Berlin](https://github.com/vizsim/unfallkarte/blob/main/pipeline/src/unfallkarte/uber.py) | Tempo je Straßenabschnitt und Stunde des Tages, 2. Quartal 2019 | **ja, CC BY-NC 3.0 US** – solange die Karte nicht kommerziell ist, und ohne Export; **in der Karte** |
 | [MeTS-10](https://github.com/iarai/MeTS-10) (HERE), Berlin | Tempo je Straßenabschnitt alle 15 Minuten | nein: nur für akademische Zwecke, Weitergabe unter offenen Lizenzen verboten |
 | [Verkehrslage Hamburg](https://suche.transparenz.hamburg.de/dataset/verkehrslage-auf-autobahnen-schleifen-hamburg25) (INRIX) | vier Stufen von „fließend“ bis „gestaut“ | offen, aber ohne km/h |
 | [FCD des Landes Berlin](https://archiv.berliner-verkehr.de/2026/08/12/offene-verkehrsdatenplattform-berlin-datenbestand-nutzung-und-transparenz-aus-senat/) | Grundlage der Verkehrslage | nein: laut Senat (August 2026) aus Lizenzgründen nicht veröffentlicht |

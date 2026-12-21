@@ -5,16 +5,18 @@
 
 # Tempokarte – wie schnell in Deutschland wirklich gefahren wird
 
-Wie schnell fahren die Leute auf der Autobahn, wo kein Tempolimit gilt? Wie viele halten sich an 120?
-Gemessen wird das an vielen Stellen, veröffentlicht fast nie. Die Tempokarte sammelt gemessene
-Geschwindigkeiten und zeigt je Messstelle, wie schnell gefahren wird, was dort erlaubt ist und wie
-viele schneller fahren.
+Wie schnell fahren die Leute auf der Autobahn, wo kein Tempolimit gilt? Wie viele halten sich an 120? Und
+wie schnell kommt man nachts durch Berlin? Gemessen wird das an vielen Stellen, veröffentlicht fast nie.
+Die Tempokarte sammelt gemessene Geschwindigkeiten und zeigt, wie schnell gefahren wird, was dort
+erlaubt ist und wie viele schneller fahren.
 
 **[Zur Karte →](https://vizsim-lab.github.io/tempokarte/)**
 
 ## Was die Karte zeigt
 
-- **112 Zählstellen an Autobahnen**, je Fahrtrichtung: mittleres Tempo, Anteil über dem Limit und
+### Autobahnen
+
+- **112 Zählstellen**, je Fahrtrichtung: mittleres Tempo, Anteil über dem Limit und
   V85 (das Tempo, das 85 % der Fahrzeuge nicht überschreiten) für Pkw, Krafträder und Lieferwagen
   bis 3,5 t. Grundlage sind Tabellen der BASt für 2010 bis 2014 und 2024.
 - **Jede Fahrtrichtung für sich:** Das Zeichen einer Stelle ist entlang der Straße geteilt, jede
@@ -23,6 +25,18 @@ viele schneller fahren.
   größter Wert. Filter nach Limit, Zeitraum, Ballungsraum, Kurve, Neigung und Lkw-Überholverbot.
 - **Verteilung je Stelle** (Klick): Anteil der Fahrzeuge je 10-km/h-Klasse mit der Limitlinie. Hat sich
   das Limit geändert, liegt das Jahr davor gleich als Vergleich darüber.
+
+### Straßen in Berlin
+
+- **Das Straßennetz nach Uhrzeit:** mittleres Tempo und V85 von Uber-Fahrten je Abschnitt, Fahrtrichtung
+  und Stunde des Tages, 2. Quartal 2019. Ein Regler wählt die Stunde.
+- **V85 über dem Limit:** wo mindestens 15 % der Fahrten im Schnitt über den ganzen Abschnitt schneller
+  waren als erlaubt. Nachtlimits zählen nur nachts.
+- **Auswertung je Tempolimit** in Straßenkilometern, Filter nach Limit und Straßenklasse.
+- **Tagesverlauf je Abschnitt** (Klick) mit dem Limit jeder Stunde.
+
+Beides ist verschieden gemessen, das Tempo an einem Punkt und das Reisetempo über einen Abschnitt samt
+Ampelhalten. Die Karte zeigt darum immer nur eins davon und vergleicht nichts über die Ansichten hinweg.
 
 Nur Messwerte, keine Modelle. Die Mittelwerte beschreiben die gezeigten Stellen, nicht das ganze
 Autobahnnetz: 59 der 65 Zählstellen von 2024 liegen in Niedersachsen, Baden-Württemberg und Sachsen.
@@ -47,5 +61,10 @@ Du kennst Geschwindigkeitsmessungen, die hier fehlen? Gern über das Formular
   aber keine Lizenz genannt. Die Karte zeigt nur die Zahlen, kennzeichnet sie als „ohne Lizenz“ und
   verlinkt das Original. Wer Rechte daran hält, kann sie
   [entfernen lassen](https://github.com/vizsim-lab/tempokarte/issues/new?template=daten-entfernen.yml).
+  Die Uber-Daten stehen unter
+  [CC BY-NC 3.0 US](https://creativecommons.org/licenses/by-nc/3.0/us/): Wer die Karte kommerziell nutzen
+  will, muss sie weglassen. Data retrieved from Uber Movement, (c) 2020 Uber Technologies, Inc.,
+  https://movement.uber.com. Verlauf, Namen und Limits der Berliner Straßen © OpenStreetMap-Mitwirkende
+  (ODbL).
 - Hintergrundkarte © OpenStreetMap-Mitwirkende, OpenFreeMap; Relief: Mapterhorn; Lage der Fernziele:
   GeoNames (CC BY 4.0).

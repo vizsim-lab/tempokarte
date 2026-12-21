@@ -1,7 +1,8 @@
 # CLAUDE.md — tempokarte
 
-Karte der gemessenen Geschwindigkeiten in Deutschland: wie schnell an Messstellen gefahren wird, was dort
-erlaubt ist, wie viele schneller fahren. Zum Start die Autobahn-Zählstellen der BASt (2010–2014, 2024).
+Karte der gemessenen Geschwindigkeiten in Deutschland: wie schnell gefahren wird, was dort erlaubt ist, wie
+viele schneller fahren. Zwei Ansichten: Autobahn-Zählstellen der BASt (2010–2014, 2024) und das Straßennetz
+von Berlin je Stunde aus Uber-Fahrten (2. Quartal 2019).
 Aufbau und Stil wie `vizsim-lab/zaehlkarte`; von dort stammen auch Karten-, Such- und Panel-Bausteine.
 Überblick: `README.md`. Einzelheiten: `docs/` (QUELLEN, KARTE, ENTWICKLUNG, LOGO).
 Diese Datei = die Regeln, die in jeder Session gelten.
@@ -21,6 +22,10 @@ Diese Datei = die Regeln, die in jeder Session gelten.
 - **Mittelwerte** nur mit der Zahl der Richtungen, jede Richtung zählt gleich, unvollständige
   Verteilungen nicht. Stundenmittel nur mit der Verkehrsmenge als Gewicht zusammenfassen; ein V85 lässt
   sich aus Mittelwerten nicht ableiten.
+- **Straßennetz (`strecke`):** immer eine Stunde, nie ein Tageswert (die Quelle nennt keine Fahrtenzahl).
+  Limits und Straßennamen nur aus einem OSM-Abzug aus der Zeit der Fahrten, nie von heute; was dort fehlt,
+  ist „unbekannt“, nicht „innerorts 50“. Ein Limit mit Uhrzeit gilt für genau seine Stunden, eins nach
+  Wochentag oder Nässe bekommt keinen Vergleich. Auswertung nach Straßenlänge gewichtet.
 - **Fahrtrichtungen über das Fernziel zuordnen, nie über die Nummer** (`Ri` ist zwischen den Jahren an drei
   Stellen vertauscht).
 - **`pipeline/config/quellen/` ist die einzige Quellenliste** (Aufbau: `pipeline/config/README.md`), auch
@@ -31,8 +36,9 @@ Diese Datei = die Regeln, die in jeder Session gelten.
   veröffentlichten Mittelwerte. Weicht der Bau ab, ist der Bau falsch, nicht die Kontrolle.
 - **Erzeugte Dateien nicht von Hand ändern:** `public/data/*` kommt aus `uv run tempokarte site`.
 - **Vertrag Pipeline–Karte:** Aufbau von `index.json`, `manifest.json` und `details/N.json` im Kopf von
-  `pipeline/src/tempokarte/site.py`. Ändert er sich: `VERSION` dort und in `js/data/modell.js` erhöhen,
-  `js/ui/detail.js`, `tests/unit/daten.js` und `tests/unit/vertrag.test.js` mitziehen.
+  `pipeline/src/tempokarte/site.py`, der von `strecke/<Quelle>.json` in `netzdatei.py`. Ändert er sich:
+  `VERSION` dort und in `js/data/modell.js` erhöhen, `js/ui/detail.js`, `js/data/netz.js`,
+  `tests/unit/daten.js`, `tests/unit/netzdaten.js` und `tests/unit/vertrag.test.js` mitziehen.
 - **Rohdaten** bleiben unverändert und kommen nicht ins Repo; die Quelldatei legt sie über die Prüfsumme
   fest. Abrufe nur über `tempokarte.abruf` (robots.txt nach RFC 9309). FragDenStaat schließt Werkzeuge
   aus: solche Dateien von Hand laden.
@@ -50,9 +56,12 @@ Diese Datei = die Regeln, die in jeder Session gelten.
   nur ergänzen.
 - **`data-tip` nur an ⓘ,** nie an Knöpfen oder Links: Der Tooltip fängt Klicks ab. Bedienelemente bekommen
   `title` und `aria-label`.
-- **Fremde Texte** (Namen, Ziele, Hinweise) nur über `esc()` ins HTML, mit `lang="de"`.
-- **Ohne DOM halten:** `js/data/modell.js`, `js/map/achsen.js`, `js/ui/diagramme.js`,
-  `js/utils/permalinkFormat.js`, `js/utils/platzRechnung.js`, `js/sprache/texte.js`.
+- **Fremde Texte** (Namen, Ziele, Hinweise) nur über `esc()` aus `js/utils/html.js` ins HTML, mit
+  `lang="de"`.
+- **Ansichten** (Kopf von `main.js`) teilen sich Karte und Legende und sind nie zugleich zu sehen. Was zu
+  einer gehört, trägt im HTML der Legende `data-nur`; Ebenen legt jede Ansicht unsichtbar an.
+- **Ohne DOM halten:** `js/data/modell.js`, `js/data/netz.js`, `js/map/achsen.js`, `js/ui/diagramme.js`,
+  `js/utils/html.js`, `js/utils/permalinkFormat.js`, `js/utils/platzRechnung.js`, `js/sprache/texte.js`.
 
 ## Konventionen
 
