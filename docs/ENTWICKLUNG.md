@@ -7,16 +7,18 @@ Regeln für jede Änderung: [CLAUDE.md](../CLAUDE.md).
 ```
 pipeline/                uv-Paket `tempokarte`: Rohdaten -> ein Schema -> Kartendaten
   config/                  die einzige Quellenliste (Aufbau: config/README.md)
-  src/tempokarte/          config, modell (Stelle, Richtung, Messung, Limit), kennwerte (V85, Anteile),
-                           richtung (Peilung zum Fernziel), projektion (Gauß-Krüger, UTM), abruf
+  src/tempokarte/          config, modell (Messstellen und Straßennetz), kennwerte (V85, Anteile), richtung
+                           (Peilung zum Fernziel), projektion (Gauß-Krüger, UTM), osm (Verlauf, Name und
+                           Limit aus einem Abzug), netzdatei (Straßennetz packen), rohdaten, abruf
                            (robots.txt), site (Bau und Kontrolle), cli
   src/tempokarte/adapters/ ein Leser je Format
   tests/                   mit synthetischen Tabellen, ohne Rohdaten
-public/data/             die Kartendaten (erzeugt, im Git): manifest, index, details/N
-index.html, main.js      die Karte (Vite, MapLibre, Positron von OpenFreeMap)
-  js/data/                 Modell, Laden – ohne DOM
+public/data/             die Kartendaten (erzeugt, im Git): manifest, index, details/N, strecke/<Quelle>
+index.html, main.js      die Karte (Vite, MapLibre, Positron von OpenFreeMap), Wechsel der Ansichten
+  js/ansicht/              je Ansicht ein Modul: stellen (Autobahnen), netz (Straßen in Berlin)
+  js/data/                 Modell der Messstellen (modell), Straßennetz (netz), Laden – ohne DOM
   js/map/                  Ebenen, Zeichen, Achse der Autobahn, Hintergrundkarten
-  js/ui/                   Legende, Detailansicht, Diagramme, Platz der Panels
+  js/ui/                   Legende (Rahmen und je Ansicht), Seitenleisten, Diagramme, Platz der Panels
   js/sprache/              Texte Deutsch/Englisch
 tests/                   unit/ (node --test), web/ (Playwright gegen den Build)
 ```
@@ -54,18 +56,32 @@ Alle Dateien sind über ihre Prüfsumme festgelegt.
 `site` vergleicht die Mittelwerte je Limit mit den Kontrollwerten der Quelldatei und schreibt nichts,
 wenn einer abweicht.
 
+## Das Straßennetz
+
+Fahrten über Abschnitte (Familie `strecke`) laufen neben den Messstellen her: Der Leser liefert ein `Netz`
+statt eines `Bestand`, `netzdatei.py` packt es in Spalten, die Karte lädt es erst mit ihrer Ansicht. Für
+Berlin sind das 2,8 MB, gepackt 1,3 MB.
+
+Der Regler für die Uhrzeit ändert nur den Stil. Jede Linie trägt ihre Stufen für alle 24 Stunden als
+Zeichenkette, und der Stil schneidet das Zeichen der Stunde heraus (`js/map/netzebenen.js`). So rechnet
+eine einzige Stelle die Stufen, `js/data/netz.js`, für Karte und Legende.
+
+Straßennamen und Limits kommen aus einem OSM-Abzug aus der Zeit der Fahrten (`dateien.osm` in der
+Quelldatei). `tempokarte fetch` lädt ihn von Geofabrik, rund 60 MB.
+
 ## Eine neue Quelle
 
 1. Die vorgemerkte Datei unter `pipeline/config/quellen/<familie>/` ausfüllen und auf `status: live`
    setzen (Felder: [config/README.md](../pipeline/config/README.md)).
-2. Einen Leser in `src/tempokarte/adapters/` schreiben: `lese(quelle, pfade) -> Bestand` und
-   `hole(quelle, pfade)`, in `site.ADAPTER` eintragen.
+2. Einen Leser in `src/tempokarte/adapters/` schreiben: `lese(quelle, pfade)` liefert einen `Bestand`
+   (Messstellen) oder ein `Netz` (Fahrten über Abschnitte), in `site.ADAPTER` eintragen.
 3. Einen Test mit einer kleinen synthetischen Datei, für jede Falle des Formats einen.
 4. `uv run tempokarte site`, `pnpm test:unit` (prüft den Vertrag an den echten Daten), `pnpm test:web`.
 
-Bisher kennt die Karte eine Familie. Mit der zweiten braucht die Legende einen Umschalter und jede
-Familie eigene Stufen: Stadttempo passt nicht auf die Skala der Autobahn, und Mittelwerte über
-Familien hinweg gibt es nicht.
+Eine neue Familie braucht eigene Stufen und ihren Platz in einer Ansicht: Stadttempo passt nicht auf die
+Skala der Autobahn, und Mittelwerte über Familien hinweg gibt es nicht. Messstellen in Berlin
+(Detektoren, Telraam) gehören als eigene Ebene in die Ansicht „stadt“, neben die Linien, nie in deren
+Auswertung. Ein zweites Straßennetz (`strecke`) geht heute noch nicht: `main.js` nimmt das erste.
 
 ## Auslieferung
 
