@@ -45,5 +45,7 @@ Was verschieden gemessen wird, steht in verschiedenen Familien und wird nie zusa
 
 ## Kontrollwerte
 
-`kontrolle` nennt veröffentlichte Mittelwerte, die der Bau treffen muss (Jahr, je Limit Mittel und
-Zahl der Richtungen). Weicht einer ab, bricht `tempokarte site` ab und schreibt nichts.
+`kontrolle` ist eine Liste veröffentlichter Mittelwerte, die der Bau treffen muss: Jahr, je Limit
+Mittel und Zahl der Richtungen (`null`, wenn sie nicht veröffentlicht ist). Ordnet der Bericht eine
+Schreibweise des Limits anders zu als die Karte, steht sie unter `anders`. Weicht ein Wert ab, bricht
+`tempokarte site` ab und schreibt nichts.

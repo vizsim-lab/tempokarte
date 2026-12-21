@@ -10,9 +10,13 @@ const manifest = lies("manifest.json");
 const index = lies(manifest.dateien.index);
 const daten = entpacke(index);
 
+const mittelJeLimit = (jahr) => {
+  const zustand = { ...standardZustand(daten), jahre: [jahr, jahr] };
+  return Object.fromEntries(auswertung(ansicht(daten, zustand), daten.limits).map((a) => [a.gruppe, [a.mittel?.toFixed(1), a.n]]));
+};
+
 test("Kontrolle: 2024 je Limit wie in Tabelle 7 der BASt-Studie zum Tempolimit (März 2025)", () => {
-  const zustand = { ...standardZustand(daten), jahre: [2024, 2024] };
-  const je = Object.fromEntries(auswertung(ansicht(daten, zustand), daten.limits).map((a) => [a.gruppe, [a.mittel?.toFixed(1), a.n]]));
+  const je = mittelJeLimit(2024);
   assert.deepEqual(je["80"], ["85.0", 4]);
   assert.deepEqual(je["100"], ["99.7", 16]);
   assert.deepEqual(je["120"], ["112.0", 17]);
@@ -20,6 +24,16 @@ test("Kontrolle: 2024 je Limit wie in Tabelle 7 der BASt-Studie zum Tempolimit (
   // Tempo 130 steht dort nur als Szenario; gemessen sind acht Richtungen, zwei davon (Geisingen)
   // mit unvollständiger Verteilung
   assert.deepEqual(je["130"], ["122.2", 6]);
+});
+
+test("Kontrolle: 2010 je Limit wie in Tabelle 2 des BASt-Berichts (September 2016)", () => {
+  const je = mittelJeLimit(2010);
+  assert.deepEqual(je["80"], ["87.4", 4]);
+  assert.deepEqual(je["100"], ["103.3", 7]);
+  assert.deepEqual(je["130"], ["118.3", 3]);
+  // Hier grenzt die Karte anders ab (docs/KARTE.md): Der Bericht nennt 115,6 und 124,7
+  assert.deepEqual(je["120"], ["115.2", 12]);
+  assert.deepEqual(je.ohne, ["124.2", 45]);
 });
 
 test("Manifest: Quellen mit Lizenz oder Herausgabe, Umfang wie in index.json", () => {

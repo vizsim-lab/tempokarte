@@ -71,31 +71,37 @@ def _detail(m: Messung) -> dict:
     return {k: v for k, v in alles.items() if v not in (None, [])}
 
 
-def mittel_je_limit(stellen: list[Stelle], jahr: int) -> dict[str, tuple[float, int]]:
+def mittel_je_limit(stellen: list[Stelle], jahr: int,
+                    anders: dict[str, str | None] | None = None) -> dict[str, tuple[float, int]]:
     """Einfaches Mittel der Richtungen je Limit in einem Jahr: „ohne“ oder km/h -> (Mittel, Zahl).
-    Ohne Limits, die nur zeitweise gelten, und ohne unvollständige Verteilungen."""
+    Ohne Limits, die nur zeitweise gelten, und ohne unvollständige Verteilungen. `anders`:
+    Schreibweise des Limits -> andere Gruppe (None = zählt nicht mit), für `pruefe_kontrolle`."""
     werte = defaultdict(list)
     for s in stellen:
         for r in s.richtungen:
             for m in r.messungen:
-                if m.jahr == jahr and m.limit.bezug and m.unvollstaendig is None:
-                    werte["ohne" if m.limit.wert is None else str(m.limit.wert)].append(m.tempo)
+                if m.jahr != jahr or m.limit.bezug is None or m.unvollstaendig is not None:
+                    continue
+                gruppe = "ohne" if m.limit.wert is None else str(m.limit.wert)
+                werte[(anders or {}).get(m.limit_text, gruppe)].append(m.tempo)
+    werte.pop(None, None)
     return {k: (fmean(v), len(v)) for k, v in werte.items()}
 
 
 def pruefe_kontrolle(q: dict, bestand: Bestand) -> list[str]:
-    """Mittelwerte je Limit gegen die veröffentlichten Werte in der Quelldatei (`kontrolle`)."""
-    k = q.get("kontrolle")
-    if not k:
-        return []
-    ist = mittel_je_limit(bestand.stellen, k["jahr"])
+    """Mittelwerte je Limit gegen veröffentlichte Werte (`kontrolle` in der Quelldatei). Die Zahl
+    der Richtungen zählt nur, wenn sie veröffentlicht ist. `anders` nennt Schreibweisen, die der
+    Bericht einer anderen Gruppe zuordnet als die Karte."""
     log, falsch = [], []
-    for limit, (mittel, n) in k["mittel"].items():
-        v, anzahl = ist.get(limit, (float("nan"), 0))
-        zeile = f"{limit}: {v:.1f} km/h aus {anzahl} Richtungen, erwartet {mittel:.1f} aus {n}"
-        log.append(f"Kontrolle {k['jahr']}, {zeile}")
-        if anzahl != n or f"{v:.1f}" != f"{mittel:.1f}":
-            falsch.append(zeile)
+    for k in q.get("kontrolle") or []:
+        ist = mittel_je_limit(bestand.stellen, k["jahr"], k.get("anders"))
+        for limit, (mittel, n) in k["mittel"].items():
+            v, anzahl = ist.get(limit, (float("nan"), 0))
+            zeile = (f"{k['jahr']}, {limit}: {v:.1f} km/h aus {anzahl} Richtungen, erwartet "
+                     f"{mittel:.1f}" + (f" aus {n}" if n else ""))
+            log.append(f"Kontrolle {zeile}")
+            if f"{v:.1f}" != f"{mittel:.1f}" or (n and anzahl != n):
+                falsch.append(zeile)
     if falsch:
         raise ValueError(f"{q['code']}: Kontrolle fehlgeschlagen – " + "; ".join(falsch))
     return log

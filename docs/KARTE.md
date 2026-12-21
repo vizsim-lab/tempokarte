@@ -48,6 +48,18 @@ auch die BASt: Für 2024 trifft die Karte die Werte aus Tabelle 7 ihrer
 
 Die 117,3 km/h, die dort für Tempo 130 stehen, sind ein Szenario und kein Messwert.
 
+Auch die Werte für 2010 aus dem
+[Bericht der BASt zu 2010–2014](https://opus4.hbz-nrw.de/opus45-bast/files/2612/Geschwindigkeiten-BAB-2010-2014.pdf.pdf)
+(September 2016) ergeben sich aus den Tabellen: 118,3 km/h bei Tempo 130, 124,7 km/h ohne Limit. Mit
+diesen beiden Zahlen wird oft der Zeitverlust durch ein Tempolimit gerechnet. Die 118,3 stammen aus drei
+Richtungen an zwei Stellen: Ammerich (A 3) mit 132,9 km/h und Ringen-Vettelhoven (A 61) mit 111,0 und
+111,1 km/h.
+
+Die Karte zeigt für 2010 ohne Limit 124,2 km/h und bei Tempo 120 115,2 statt 115,6 km/h, weil sie zwei
+Fälle anders zuordnet. Anlagen ohne Höchstwert („VBA (max -)“, drei Richtungen) zählen hier als „ohne
+Limit“, wie in der Studie von 2025; der Wert des Berichts ergibt sich nur ohne sie. Pleidelsheim, 50 m
+hinter dem Ende von Tempo 120, zählt hier als „ohne Limit“, im Bericht offenbar zu Tempo 120.
+
 ## Was sich daraus nicht ablesen lässt
 
 **Ein Unterschied zwischen zwei Limits ist kein Effekt des Limits.** Die Stellen sind nicht zufällig

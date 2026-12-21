@@ -55,8 +55,20 @@ def test_mittel_je_limit(tabellen):
 
 def test_kontrolle(bau):
     jahre = {2024: [zeile(vm=120), zeile(ri=2, ziel="Hamburg", vm=130)]}
-    gut = {"kontrolle": {"jahr": 2024, "mittel": {"ohne": [125.0, 2]}}}
-    assert any("Kontrolle 2024, ohne: 125.0" in z for z in bau(jahre, **gut).protokoll)
-    for mittel in ([125.1, 2], [125.0, 3]):
-        with pytest.raises(ValueError, match="Kontrolle fehlgeschlagen"):
-            bau(jahre, kontrolle={"jahr": 2024, "mittel": {"ohne": mittel}})
+    for zahl in (2, None):  # None: der Bericht nennt die Zahl der Richtungen nicht
+        gut = [{"jahr": 2024, "mittel": {"ohne": [125.0, zahl]}}]
+        assert any("Kontrolle 2024, ohne: 125.0" in z for z in bau(jahre, kontrolle=gut).protokoll)
+    for mittel in ([125.1, 2], [125.0, 3], [125.1, None]):
+        with pytest.raises(ValueError, match="Kontrolle fehlgeschlagen – 2024, ohne: 125.0"):
+            bau(jahre, kontrolle=[{"jahr": 2024, "mittel": {"ohne": mittel}}])
+
+
+def test_kontrolle_mit_anderer_zuordnung(bau):
+    """Der Bericht zu 2010 grenzt „ohne Limit“ enger ab als die Karte."""
+    jahre = {2010: [zeile(nr=1, vm=126), zeile(nr=2, vm=118, tl="VBA (max -)"),
+                    zeile(nr=3, vm=116, tl=120),
+                    zeile(nr=4, vm=119, tl="120 (50m nach Aufhebung TL 120)")]}
+    anders = {"VBA (max -)": None, "120 (50m nach Aufhebung TL 120)": "120"}
+    bau(jahre, kontrolle=[
+        {"jahr": 2010, "mittel": {"ohne": [121.0, 3], "120": [116.0, 1]}},
+        {"jahr": 2010, "anders": anders, "mittel": {"ohne": [126.0, 1], "120": [117.5, 2]}}])

@@ -57,6 +57,8 @@ def test_limits_und_fernziele():
         if limit.wert is not None:  # der Wert steht auch im Text der Quelle
             assert int(ziffern[1]) == limit.wert, text
     assert set(q["lkw_ueberholverbot"].values()) == {"ja", "nein", "zeitweise", None}
+    for k in q["kontrolle"]:
+        assert k["jahr"] in q["dateien"] and set(k.get("anders", {})) <= set(q["limits"])
     for name, (lon, lat) in fernziele().items():
         assert 5 < lon < 16 and 47 < lat < 56, name
 

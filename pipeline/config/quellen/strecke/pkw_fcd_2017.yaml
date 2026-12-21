@@ -1,0 +1,17 @@
+nr: 13
+status: research
+name: Pkw-Tempo auf Autobahnen ohne Limit 2017 (FCD)
+traeger: Bergische Universität Wuppertal, Fahrzeugpositionen vom ADAC
+was: >-
+  mittleres Tempo von Pkw je 100-m-Kante und je Fahrt auf Autobahnabschnitten ohne Tempolimit
+umfang: 185.799 Kanten, 629.252 Pkw, April 2017
+lizenz_stand: Datensatz nicht veröffentlicht, nur das Arbeitspapier vom März 2020
+links:
+  - https://www.gut.uni-wuppertal.de/fileadmin/bauing/leerkamp/Homepage_alt/Downloads/202003_Tempolimit/20200305-Evaluation_speed_FCD.pdf
+  - https://www.gut.uni-wuppertal.de/fileadmin/bauing/leerkamp/Homepage_alt/Downloads/202003_Tempolimit/Kurzzusammenfassung.pdf
+notiz: >-
+  Bei der Universität nach Mittelwerten je Abschnitt für Pkw fragen, am besten auch für Abschnitte mit
+  Limit und für 2019: Die Lkw-Reisezeiten 2019 (lkw_fcd_2019) hat sie unter CC BY 4.0 veröffentlicht,
+  die Rohdaten dazu enthalten nach dem Aufsatz auch Pkw. Baustellen sind in den Daten von 2017 nicht
+  herausgerechnet.
+geprueft: 2026-12-21

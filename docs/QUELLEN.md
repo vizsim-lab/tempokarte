@@ -15,6 +15,9 @@ Leichtverkehr ohne Anhänger. Herausgegeben auf zwei Anfragen über FragDenStaat
 ohne Lizenz. Für 2015 bis 2023 gibt es laut BASt keine solche Auswertung. Eigenheiten:
 [KARTE.md](KARTE.md#eigenheiten-der-bast-tabellen).
 
+Wie die BASt die Stellen für 2010–2014 ausgewählt und ihre Werte auf das Netz hochgerechnet hat, steht in
+[ihrem Bericht von 2016](https://opus4.hbz-nrw.de/opus45-bast/files/2612/Geschwindigkeiten-BAB-2010-2014.pdf.pdf).
+
 ## Als Nächstes
 
 | Quelle | Was gemessen wird | Umfang | Lizenz | Was fehlt |
@@ -45,7 +48,13 @@ wird nie gemischt.
 | [FCD des Landes Berlin](https://archiv.berliner-verkehr.de/2026/08/12/offene-verkehrsdatenplattform-berlin-datenbestand-nutzung-und-transparenz-aus-senat/) | Grundlage der Verkehrslage | nein: laut Senat (August 2026) aus Lizenzgründen nicht veröffentlicht |
 
 Offene FCD für **Pkw** auf deutschen Autobahnen, aufgeteilt nach Tempolimit, hat die Suche nicht
-gefunden.
+gefunden. Ausgewertet hat Pkw-FCD die Uni Wuppertal
+([Arbeitspapier, März 2020](https://www.gut.uni-wuppertal.de/fileadmin/bauing/leerkamp/Homepage_alt/Downloads/202003_Tempolimit/20200305-Evaluation_speed_FCD.pdf)):
+629.252 Pkw aus Daten des ADAC, April 2017, nur Abschnitte ohne Limit. Über ihre Fahrt gemittelt waren dort
+21 % der Pkw schneller als 130 und 9 % schneller als 140 km/h. Der Datensatz ist nicht veröffentlicht. Die
+offenen Lkw-Reisezeiten kommen aber von derselben Universität und aus Daten desselben Anbieters, und deren
+Rohdaten enthalten auch Pkw. Dort nach Mittelwerten je Abschnitt für Pkw zu fragen, ist der
+aussichtsreichste Weg.
 
 ## Nur in Echtzeit
 

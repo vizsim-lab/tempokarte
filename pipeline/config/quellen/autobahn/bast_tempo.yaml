@@ -118,14 +118,31 @@ lkw_ueberholverbot:
   "SBA": zeitweise
   "- keine Angabe -": null
 
-# Kontrolle nach jedem Bau: einfache Mittel der Richtungen je Limit und ihre Zahl müssen die Werte
-# aus Tabelle 7 der BASt-Studie zum Tempolimit (März 2025, im Auftrag des BMV) treffen. Tempo 130
-# steht dort als Szenario (117,3 km/h) und fehlt deshalb hier.
-# https://www.bmv.de/SharedDocs/DE/Artikel/StV/bast-studie-co2-einsparmoeglichkeiten-tempolimit-autobahnen.html
+# Kontrolle nach jedem Bau: Die einfachen Mittel der Richtungen je Limit müssen die Werte treffen,
+# die die BASt aus denselben Tabellen veröffentlicht hat. Je Limit [Mittel, Zahl der Richtungen],
+# null = Zahl nicht veröffentlicht. `anders` = Schreibweisen, die der Bericht anders zuordnet als die
+# Karte (null = zählt dort nicht mit).
 kontrolle:
-  jahr: 2024
-  mittel:
-    "80": [85.0, 4]
-    "100": [99.7, 16]
-    "120": [112.0, 17]
-    ohne: [124.1, 78]
+  # Tabelle 7 der BASt-Studie zum Tempolimit (März 2025, im Auftrag des BMV). Tempo 130 steht dort
+  # als Szenario (117,3 km/h) und fehlt deshalb hier.
+  # https://www.bmv.de/SharedDocs/DE/Artikel/StV/bast-studie-co2-einsparmoeglichkeiten-tempolimit-autobahnen.html
+  - jahr: 2024
+    mittel:
+      "80": [85.0, 4]
+      "100": [99.7, 16]
+      "120": [112.0, 17]
+      ohne: [124.1, 78]
+  # Tabelle 2 im Bericht „Geschwindigkeiten auf Bundesautobahnen in den Jahren 2010 bis 2014“ (BASt,
+  # September 2016). Ihre Werte ergeben sich nur, wenn die drei Richtungen mit Anlage ohne
+  # Höchstwert wegfallen und die Stelle 50 m hinter dem Ende von Tempo 120 bei 120 bleibt.
+  # https://opus4.hbz-nrw.de/opus45-bast/files/2612/Geschwindigkeiten-BAB-2010-2014.pdf.pdf
+  - jahr: 2010
+    anders:
+      "VBA (max -)": null
+      "120 (50m nach Aufhebung TL 120)": "120"
+    mittel:
+      "80": [87.4, 4]
+      "100": [103.3, null]
+      "120": [115.6, null]
+      "130": [118.3, 3]
+      ohne: [124.7, null]
