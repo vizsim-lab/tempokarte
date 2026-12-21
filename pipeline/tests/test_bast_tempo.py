@@ -3,7 +3,7 @@
 import pytest
 from conftest import KLASSEN, zeile
 
-from tempokarte.adapters import bast_tempo
+from tempokarte import rohdaten
 from tempokarte.adapters.bast_tempo import lese, text
 
 
@@ -136,9 +136,9 @@ def test_pruefsumme(tabellen):
 
 def test_fetch_nennt_dateien_von_hand(tabellen):
     q, p = tabellen({2024: [zeile()]})
-    assert bast_tempo.hole(q, p) == ["bast_tempo 2024: schon da"]
+    assert rohdaten.hole(q, p) == ["bast_tempo 2024: schon da"]
     q["dateien"][2024]["name"] = "andere.xlsx"
-    assert "FEHLT" in bast_tempo.hole(q, p)[0]
+    assert "FEHLT" in rohdaten.hole(q, p)[0]
 
 
 def test_text():

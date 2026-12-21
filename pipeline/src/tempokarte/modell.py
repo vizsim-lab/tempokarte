@@ -1,9 +1,12 @@
-"""Das gemeinsame Schema: Stelle -> Richtungen -> Messungen. Jeder Adapter liefert einen `Bestand`;
-`site.py` macht daraus die Kartendaten."""
+"""Das gemeinsame Schema. Messstellen: Stelle -> Richtungen -> Messungen (`Bestand`). Fahrten über
+Abschnitte (FCD): `Netz` aus Abschnitten mit Werten je Stunde. Jeder Adapter liefert eins von
+beiden, `site.py` macht daraus die Kartendaten."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+
+from tempokarte.osm import Limitregel
 
 # Wann gilt das Limit? `anlage`: eine Verkehrsbeeinflussungsanlage kann zeitweise niedriger
 # schalten; `zeitweise`: nur zu bestimmten Uhrzeiten; `naesse`: nur bei Nässe
@@ -85,3 +88,23 @@ class Stelle:
 class Bestand:
     stellen: list[Stelle]
     bericht: list[str]  # was beim Lesen auffiel, für das Protokoll
+
+
+@dataclass
+class Abschnitt:
+    """Ein Stück Straße in EINER Fahrtrichtung mit Werten je Stunde des Tages."""
+
+    id: str  # unveränderlich (Permalink)
+    linie: list[tuple[float, float]]  # (Länge, Breite), in Fahrtrichtung
+    strasse: str | None
+    klasse: str  # autobahn | haupt | neben (tempokarte.osm)
+    einbahn: bool
+    regel: Limitregel
+    mittel: list[int]  # km/h je Stunde 0–23, 0 = nicht gemessen
+    v85: list[int]
+
+
+@dataclass
+class Netz:
+    abschnitte: list[Abschnitt]
+    bericht: list[str]

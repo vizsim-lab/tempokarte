@@ -27,13 +27,12 @@ Fallen:
 
 from __future__ import annotations
 
-import hashlib
 from collections import Counter, defaultdict
 from pathlib import Path
 
 import openpyxl
 
-from tempokarte import kennwerte
+from tempokarte import kennwerte, rohdaten
 from tempokarte.config import Pfade, fernziele
 from tempokarte.modell import Bestand, Limit, Messung, Richtung, Stelle
 from tempokarte.projektion import aus_epsg
@@ -187,21 +186,11 @@ def _gleiche_richtungen(richtungen: list[Richtung]) -> int:
     return n
 
 
-def _pruefe_datei(pfad: Path, d: dict) -> None:
-    if not pfad.is_file():
-        raise FileNotFoundError(f"{pfad} fehlt – `tempokarte fetch` ausführen oder von "
-                                f"{d['herkunft']} laden")
-    if d.get("sha256") and hashlib.sha256(pfad.read_bytes()).hexdigest() != d["sha256"]:
-        raise ValueError(f"{pfad.name}: Prüfsumme weicht ab – andere Fassung als in der Quelldatei")
-
-
 def lese(q: dict, pfade: Pfade) -> Bestand:
     ziele = fernziele(pfade)
     je_stelle: dict[str, list[tuple[int, dict]]] = defaultdict(list)
     for jahr, d in sorted(q["dateien"].items()):
-        pfad = pfade.roh / q["code"] / d["name"]
-        _pruefe_datei(pfad, d)
-        for zeile in lies_blatt(pfad):
+        for zeile in lies_blatt(rohdaten.pruefe(rohdaten.pfad(q, pfade, jahr), d)):
             je_stelle[f"{int(zahl(zeile['DZ_Nr'])):04d}"].append((jahr, zeile))
 
     stellen, bericht = [], []
@@ -281,24 +270,3 @@ def _zaehlkarte(land: str, nummer: str, zeilen: list[tuple[int, dict]],
     code = ZAEHLKARTE.get(land, "bast_kfz")
     ri = {text(z["Fernziel_Ri"]): int(zahl(z["Ri"])) for jahr, z in zeilen if jahr >= 2023}
     return {r.ziel: f"{code}:{nummer}-{ri[r.ziel]}" for r in richtungen if r.ziel in ri}
-
-
-def hole(q: dict, pfade: Pfade) -> list[str]:
-    """Rohdateien holen, soweit sie eine Adresse haben; den Rest nennt das Protokoll."""
-    from tempokarte import abruf
-
-    log = []
-    ordner = pfade.roh / q["code"]
-    for jahr, d in sorted(q["dateien"].items()):
-        ziel = ordner / d["name"]
-        if ziel.is_file():
-            log.append(f"{q['code']} {jahr}: schon da")
-        elif d.get("url"):
-            abruf.lade(d["url"], ziel)
-            log.append(f"{q['code']} {jahr}: geladen")
-        else:
-            log.append(f"{q['code']} {jahr}: FEHLT – {d['name']} von Hand laden "
-                       f"({d['herkunft']}) und nach {ordner} legen")
-            continue
-        _pruefe_datei(ziel, d)
-    return log

@@ -17,13 +17,13 @@ Quellen = Annotated[list[str] | None, typer.Option(help="nur diese Quellen (Code
 def fetch(quelle: Quellen = None) -> None:
     """Rohdaten nach pipeline/data/raw/ holen (nur was robots.txt erlaubt). Was von Hand geladen
     werden muss, nennt das Protokoll; dann Exit-Code 1."""
-    from tempokarte import abruf
+    from tempokarte import abruf, rohdaten
 
     fehlt = False
     for code, q in quellen().items():
         if quelle and code not in quelle:
             continue
-        for zeile in site_.ADAPTER[q["adapter"]].hole(q, Pfade()):
+        for zeile in rohdaten.hole(q, Pfade()):
             typer.echo(zeile)
             fehlt |= "FEHLT" in zeile
     for zeile in abruf.bericht():
