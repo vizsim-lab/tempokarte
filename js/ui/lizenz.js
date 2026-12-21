@@ -4,8 +4,7 @@
 // Lizenz“ mit Hinweis (ⓘ), wie die Werte herausgegeben wurden, und der Link zum Formular „Daten
 // entfernen lassen“.
 import { datum, sprache, t } from "../sprache/texte.js";
-
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+import { esc } from "../utils/html.js";
 
 /** Issue-Formular für Rechteinhaber (.github/ISSUE_TEMPLATE/daten-entfernen.yml). */
 export const ENTFERNEN = "https://github.com/vizsim-lab/tempokarte/issues/new?template=daten-entfernen.yml";

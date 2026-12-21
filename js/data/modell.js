@@ -7,7 +7,7 @@
 // übrigen Filter – sonst stünde unter „ohne Limit“ ein alter Wert, wo inzwischen ein Limit gilt.
 import { prozent, t, zahl } from "../sprache/texte.js";
 
-export const VERSION = 1; // Vertrag mit pipeline/src/tempokarte/site.py
+export const VERSION = 2; // Vertrag mit pipeline/src/tempokarte/site.py
 export const RICHTGESCHWINDIGKEIT = 130;
 
 // Hell -> dunkel, je fünf Stufen: ein Farbton, gleich große Schritte der Helligkeit (OKLCH). Die
@@ -39,7 +39,7 @@ export function limitGruppe(m) {
   return m.limit == null ? "ohne" : String(m.limit);
 }
 
-const RANG = { ohne: -1, zeitweise: 1000 };
+const RANG = { ohne: -1, zeitweise: 1000, unbekannt: 1001 }; // „unbekannt“ nur in js/data/netz.js
 const rang = (g) => RANG[g] ?? 500 - Number(g);
 /** Reihenfolge der Gruppen: ohne, dann vom höchsten zum niedrigsten Limit, zuletzt zeitweise. */
 export const sortiereLimits = (gruppen) => [...gruppen].sort((a, b) => rang(a) - rang(b));
@@ -191,10 +191,8 @@ export function formatiere(v, kennzahl) {
   return kennzahl === "ueber" ? prozent(v) : `${zahl(v, 1)} km/h`;
 }
 
-/** Legende der Stufen: „unter 100 km/h“, „100 bis 110“ …, „ab 130“. */
-export function stufenText(kennzahl) {
-  const { stufen } = KENNZAHLEN[kennzahl];
-  const mit = (v) => (kennzahl === "ueber" ? prozent(v) : `${v} km/h`);
+/** Stufen zu Grenzen in Worten: „unter 100 km/h“, „100 bis unter 110 km/h“ …, „ab 130 km/h“. */
+export function stufenText(stufen, mit) {
   return Array.from({ length: stufen.length + 1 }, (_, i) => {
     if (i === 0) return t("stufe.unter", { wert: mit(stufen[0]) });
     if (i === stufen.length) return t("stufe.ab", { wert: mit(stufen.at(-1)) });
@@ -202,8 +200,11 @@ export function stufenText(kennzahl) {
   });
 }
 
-export const gruppenName = (g) =>
-  (g === "ohne" || g === "zeitweise" ? t(`limit.${g}`) : t("limit.tempo", { limit: g }));
+/** Legende der Stufen einer Kennzahl. */
+export const stufenTexte = (kennzahl) =>
+  stufenText(KENNZAHLEN[kennzahl].stufen, (v) => (kennzahl === "ueber" ? prozent(v) : `${v} km/h`));
+
+export const gruppenName = (g) => (g in RANG ? t(`limit.${g}`) : t("limit.tempo", { limit: g }));
 
 /** Das Limit einer Messung in Worten: „Tempo 130, Anlage“, „Tempo 120, 8–20 Uhr“, „ohne Limit“. */
 export function limitText(m) {

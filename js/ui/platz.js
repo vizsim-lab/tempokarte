@@ -108,9 +108,18 @@ export function erstellePlatz(karte) {
   return {
     mobil,
     frei,
-    /** Freier Teil ohne Rücksicht auf Seitenleisten (nur die Legende): „im Ausschnitt“ des Panels
-     *  „Quellen im Ausschnitt“ – so zählen Legende und Panel dasselbe, ob es offen ist oder nicht. */
-    freiOhnePanel: () => freieFlaeche({ ...lage(), panel: null }),
+    /** „Im Ausschnitt“: liefert eine Prüfung ([lon, lat]) => sichtbar?, ohne die Fläche unter der
+     *  Legende. Seitenleisten zählen nicht, sonst änderten sich die Zahlen beim Öffnen. */
+    ausschnitt() {
+      const f = freieFlaeche({ ...lage(), panel: null });
+      const b = karte.getBounds();
+      const [w, s, o, n] = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
+      return (ort) => {
+        if (ort[0] < w || ort[0] > o || ort[1] < s || ort[1] > n) return false; // spart das Rechnen
+        const p = karte.project(ort);
+        return p.x >= f.links && p.x <= f.rechts && p.y >= f.oben && p.y <= f.unten;
+      };
+    },
     waehle,
     pruefe,
     /** Versatz der Mitte des freien Teils gegen die Fenstermitte (offset für flyTo/easeTo). */

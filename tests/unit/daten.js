@@ -1,6 +1,6 @@
 // Kleine Kartendaten für die Unit-Tests, im Aufbau von index.json: drei Stellen, fünf Richtungen.
 export const INDEX = {
-  version: 1,
+  version: 2,
   quellen: ["test"],
   stellen: {
     felder: ["id", "quelle", "kennung", "name", "strasse", "land", "lon", "lat", "chunk"],

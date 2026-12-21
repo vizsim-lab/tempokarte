@@ -5,8 +5,7 @@
 
 import { Marker } from "../lib/maplibre.js";
 import { sprache, t } from "../sprache/texte.js";
-
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+import { esc } from "./html.js";
 
 /** `versatz()`: wohin der Treffer rückt (Mitte des freien Teils gegen die Fenstermitte, px) –
  *  sonst landete er auf dem Handy unter einem offenen Sheet (js/ui/platz.js). */

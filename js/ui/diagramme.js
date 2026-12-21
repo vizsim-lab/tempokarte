@@ -5,11 +5,11 @@
 // genau auf der Klassengrenze. Ein Vergleichsjahr liegt als Treppenlinie darüber – so bleibt die
 // Farbe der Säulen für die Frage frei, wer schneller fährt als erlaubt.
 import { prozent, t } from "../sprache/texte.js";
+import { esc } from "../utils/html.js";
 
 export const VT = { breite: 346, hoehe: 176, l: 34, r: 8, o: 26, u: 32 };
 export const AB = 60; // alles darunter steht in einer Klasse „unter 60“
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const f1 = (v) => v.toFixed(1);
 
 /** Runde Obergrenze und Schritt für 3–5 Rasterlinien. */
@@ -93,4 +93,52 @@ export function spannen(auswertung, { achse: [von, bis], raster }) {
     zeilen: auswertung.map((a) => svg(gitter + (a.n ? `<line class="sp-spanne" x1="${f1(x(a.min))}" x2="${f1(x(a.max))}" y1="${hoehe / 2}" y2="${hoehe / 2}"/><circle class="sp-mittel" cx="${f1(x(a.mittel))}" cy="${hoehe / 2}" r="4"/>` : ""))),
     achse: svg(raster.map((v) => `<text class="vt-tick" x="${f1(x(v))}" y="9" text-anchor="middle">${v}</text>`).join(""), 12),
   };
+}
+
+export const TG = { breite: 346, hoehe: 168, l: 28, r: 6, o: 8, u: 32 };
+
+/**
+ * Tagesverlauf eines Straßenabschnitts: Mittel und V85 je Stunde als Linien mit Punkten, das Limit der
+ * Stunde als gestrichelte Stufe, die gewählte Stunde hinterlegt. Ein V85 über dem Limit bekommt einen
+ * orangen Punkt. Stunden ohne Messung unterbrechen die Linie.
+ * `mittel`, `v85`, `limits`: 24 Werte in km/h oder null. -> { svg, stundeBei(x), mitte(stunde) }
+ */
+export function tagesgang({ mittel, v85, limits, stunde }) {
+  const { breite, hoehe, l, r, o, u } = TG;
+  const w = breite - l - r;
+  const h = hoehe - o - u;
+  const b = w / mittel.length;
+  const { max, schritt } = achse(Math.max(...[mittel, v85, limits].flat().map((v) => v ?? 0)));
+  const x = (i) => l + i * b;
+  const y = (v) => o + h - (v / max) * h;
+  const teile = [`<rect class="tg-wahl" x="${f1(x(stunde))}" y="${o}" width="${f1(b)}" height="${h}"/>`];
+  for (let v = 0; v <= max + 1e-9; v += schritt) {
+    teile.push(`<line class="vt-raster" x1="${l}" x2="${l + w}" y1="${f1(y(v))}" y2="${f1(y(v))}"/>`);
+    teile.push(`<text class="vt-tick" x="${l - 5}" y="${f1(y(v) + 3.5)}" text-anchor="end">${v}</text>`);
+  }
+  /** Zusammenhängende Stunden mit Wert: [[Stunde, Wert], …] */
+  const laeufe = (reihe) => reihe.reduce((alle, v, i) => {
+    if (v == null) return alle;
+    if (alle.at(-1)?.at(-1)[0] === i - 1) alle.at(-1).push([i, v]); else alle.push([[i, v]]);
+    return alle;
+  }, []);
+  for (const lauf of laeufe(limits)) {
+    const pfad = lauf.map(([i, v], n) => `${n ? "V" : `M${f1(x(i))},`}${f1(y(v))}H${f1(x(i + 1))}`).join("");
+    teile.push(`<path class="vt-limit" d="${pfad}"/>`);
+  }
+  for (const [reihe, art] of [[mittel, ""], [v85, " is-v85"]]) {
+    for (const lauf of laeufe(reihe)) {
+      if (lauf.length > 1) teile.push(`<polyline class="tg-linie${art}" points="${lauf.map(([i, v]) => `${f1(x(i + 0.5))},${f1(y(v))}`).join(" ")}"/>`);
+      for (const [i, v] of lauf) {
+        const drueber = art && limits[i] != null && v > limits[i];
+        teile.push(`<circle class="tg-punkt${art}${drueber ? " is-ueber" : ""}" cx="${f1(x(i + 0.5))}" cy="${f1(y(v))}" r="${drueber ? 3 : 2}"/>`);
+      }
+    }
+  }
+  teile.push(`<line class="vt-basis" x1="${l}" x2="${l + w}" y1="${o + h}" y2="${o + h}"/>`);
+  for (const i of [0, 6, 12, 18, 24]) teile.push(`<text class="vt-tick" x="${f1(x(i))}" y="${o + h + 14}" text-anchor="middle">${i}</text>`);
+  teile.push(`<text class="vt-tick" x="${f1(l + w / 2)}" y="${hoehe - 4}" text-anchor="middle">${esc(t("tagesgang.achse"))}</text>`);
+  teile.push(`<rect class="vt-treffer" x="${l}" y="${o}" width="${w}" height="${h}"/>`);
+  const svg = `<svg class="vt" viewBox="0 0 ${breite} ${hoehe}" width="100%" role="img" aria-label="${esc(t("abschnitt.tagesgang"))}">${teile.join("")}</svg>`;
+  return { svg, stundeBei: (px) => Math.max(0, Math.min(mittel.length - 1, Math.floor((px - l) / b))), mitte: (i) => x(i + 0.5) };
 }

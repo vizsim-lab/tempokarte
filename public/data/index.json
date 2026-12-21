@@ -1,5 +1,5 @@
 {
-"version":1,
+"version":2,
 "quellen":["bast_tempo"],
 "stellen":{"felder":["id","quelle","kennung","name","strasse","land","lon","lat","chunk"],"werte":[
 ["bast_tempo:0139",0,"0139","Spiesen","A 8","SL",7.13919,49.32187,0],

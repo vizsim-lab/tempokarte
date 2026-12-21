@@ -1,5 +1,6 @@
 // Gemeinsame Schritte der Browser-Tests. Getestet wird der Build mit den echten Kartendaten; das Netz
 // außer dem Testserver ist gesperrt – die Karte muss auch ohne Hintergrundkarte und Suche laufen.
+import { NETZ } from "../unit/netzdaten.js";
 import { kachel } from "./kachel.js";
 
 /** Netz außer dem Testserver sperren. `autobahn`: [[lon, lat], …] – dann antwortet eine
@@ -18,6 +19,23 @@ export async function sperreNetz(page, { autobahn = null } = {}) {
     }
     return route.abort();
   });
+}
+
+const NETZQUELLE = {
+  code: "test_netz", familie: "strecke", name: "Teststadt, Fahrten", traeger: "Test", titel: "Testfahrten", herausgeber: "Test AG",
+  art: "Tempo je Abschnitt", fahrzeuge: "Pkw", weg: "erfunden", portal: "https://example.org/netz", lizenz: "CC0", lizenz_url: "https://example.org/cc0",
+  nennung: "Data by Test AG", hinweise: ["Nur zum Testen"], datei: "strecke/test_netz.json", ort: "Teststadt", zeitraum: "2019-Q2",
+  osm_stand: "2020-01-01", abschnitte: 6, kilometer: 5,
+};
+/** Statt der echten Straßennetze eins mit sechs Abschnitten (tests/unit/netzdaten.js); `null`: gar keins. */
+export async function ersetzeNetz(page, netz = NETZ) {
+  await page.route(/\/data\/manifest\.json$/, async (route) => {
+    const antwort = await route.fetch();
+    const manifest = await antwort.json();
+    manifest.quellen = [...manifest.quellen.filter((q) => q.familie !== "strecke"), ...(netz ? [NETZQUELLE] : [])];
+    await route.fulfill({ response: antwort, json: manifest });
+  });
+  await page.route(/\/data\/strecke\//, (route) => route.fulfill({ json: netz }));
 }
 
 /** Seite öffnen und warten, bis die Karte bereit ist. `hash`: #-Teil, auch mit ?lang= davor. */
