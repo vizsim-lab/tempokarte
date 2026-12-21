@@ -2,10 +2,16 @@ nr: 7
 status: research
 name: Konstanz, Geschwindigkeitsdisplays
 traeger: Stadt Konstanz
-was: zusammengefasste Werte wechselnder Displays, Felder noch ungeprüft
-umfang: 16 Geräte
-lizenz_stand: noch nicht geprüft, die Seite des Datensatzes war nicht abrufbar
+was: >-
+  zusammengefasste Werte wechselnder Displays, eine CSV je Straße, Zeitraum und Richtung; Felder noch
+  ungeprüft
+umfang: 16 Geräte, gefunden sind Dateien aus 2023 und 2024
+lizenz_stand: noch nicht geprüft, das Portal war nicht abrufbar
 links:
+  - https://offenedaten-konstanz.de/dataset/geschwindigkeitsanzeigedisplays
   - https://offenedaten-konstanz.de/blog/geschwindigkeitsanzeigedisplays-konstanz
-notiz: Felder und Lizenz im Stadtportal prüfen. Werte nur mit dem Hinweis „mit Anzeige“.
+  - https://mobidata-bw.de/dataset/geschwindigkeitsanzeigedisplays
+notiz: >-
+  Felder und Lizenz im Stadtportal prüfen. Straße, Zeitraum und Richtung stehen im Dateinamen
+  (Kamorstraße-20230703-20230822-FR-Eichhornstr.csv). Werte nur mit dem Hinweis „mit Anzeige“.
 geprueft: 2026-12-21

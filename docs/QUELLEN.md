@@ -24,7 +24,7 @@ Wie die BASt die Stellen für 2010–2014 ausgewählt und ihre Werte auf das Net
 |---|---|---|---|---|
 | [Moers](https://www.offenesdatenportal.de/dataset/verkehrszahlung-in-moers-2021), Seitenradar | jedes Fahrzeug, Limit im Dateinamen | rund 540 Tage an 140 Stellen, 2010–2022 | dl-de/zero-2-0 | Leser aus der Zählkarte um das Tempo ergänzen |
 | [Olpe](https://opendata.olpe.de/dataset/?q=Verkehrsmessung), Radar | jedes Fahrzeug mit Klasse und Richtung | 13 Messungen, 2025–2026 | dl-de/by-2-0, eine CC BY 4.0 | ebenso; Limit aus OpenStreetMap |
-| [Berlin](https://daten.berlin.de/datensaetze/verkehrsdetektion-berlin), Verkehrsdetektion | Stundenmittel für Kfz, Pkw, Lkw | rund 290 Querschnitte, 2015 bis Juni 2025 | dl-de/by-2-0 | ebenso; keine Verteilung, also kein V85 |
+| [Berlin](https://daten.berlin.de/datensaetze/verkehrsdetektion-berlin), Verkehrsdetektion | Stundenmittel für Kfz, Pkw, Lkw | rund 290 Querschnitte, 2015 bis Juni 2025 | dl-de/by-2-0 | ebenso; keine Verteilung, also kein V85; Limit aus dem [Datensatz der Stadt](https://daten.berlin.de/datensaetze/tempolimits-wfs-08198ab7) (dl-de/zero-2-0) |
 | [Berlin zählt Mobilität](https://berlin-zaehlt.de/csv/), Telraam | je Stunde V85 und Pkw je 10-km/h-Klasse | private Kamerazähler, seit 2021 | CC BY 4.0 | neuer Leser; nur als „geschätzt“ |
 | [Lkw-FCD 2019](https://zenodo.org/records/18978058) | Reisezeit von Lkw je Autobahnabschnitt | alle Autobahnen, 1,2 GB | CC BY 4.0 | eigene Familie „Strecke“, neuer Leser |
 
@@ -70,7 +70,7 @@ Daten ausdrücklich kostenlos. Die Karte müsste selbst mitschreiben.
 | Kommune | Was es gibt | Stand |
 |---|---|---|
 | [Neuss](https://github.com/Khazuar/neuss-dialogdisplays) | 109 Auslesungen von Displays, fertig aufbereitet, Limit bekannt | CC0 laut Repo-Betreiber, mit der Stadt klären |
-| [Konstanz](https://offenedaten-konstanz.de/blog/geschwindigkeitsanzeigedisplays-konstanz) | Werte von 16 wechselnden Displays | Felder und Lizenz noch zu prüfen |
+| [Konstanz](https://offenedaten-konstanz.de/blog/geschwindigkeitsanzeigedisplays-konstanz) | Werte von 16 wechselnden Displays, eine CSV je Straße, Zeitraum und Richtung | Felder und Lizenz noch zu prüfen, das Portal war nicht abrufbar |
 | Osnabrück | 44 Dateien vom Seitenradar seit 2011, jedes Fahrzeug | auf Anfrage herausgegeben (2021), ohne Lizenz |
 | [Brigachtal](https://fragdenstaat.de/anfrage/daten-aus-geschwindigkeitsdisplays/) | Displays an drei Straßen, 2020–2021, Textdateien | auf Anfrage herausgegeben (2021), ohne Lizenz |
 | [München](https://fragdenstaat.de/anfrage/messdaten-der-geschwindigkeiten-dialog-display/) | Displays ohne Speicherung | Zugriff auf alte Daten war nicht Teil der Ausschreibung (Antwort 2025) |

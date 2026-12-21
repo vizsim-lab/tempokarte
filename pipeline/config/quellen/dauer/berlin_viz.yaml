@@ -9,8 +9,10 @@ lizenz_url: https://www.govdata.de/dl-de/by-2-0
 lizenz_stand: offen, am Datensatz genannt
 links:
   - https://daten.berlin.de/datensaetze/verkehrsdetektion-berlin
+  - https://daten.berlin.de/datensaetze/tempolimits-wfs-08198ab7
 notiz: >-
   Abruf und Leser gibt es in der Zählkarte (dauer/berlin_viz.py), Felder v_kfz_mq_hr, v_pkw_mq_hr,
   v_lkw_mq_hr. Nur Mittel, keine Verteilung: kein V85, kein Anteil über dem Limit. Tageswerte nur
-  mit der Verkehrsmenge als Gewicht.
+  mit der Verkehrsmenge als Gewicht. Das Limit liefert die Stadt selbst (Dienst „Tempolimits“,
+  dl-de/zero-2-0): nur Abweichungen von Tempo 50, zum Teil mit Uhrzeit.
 geprueft: 2026-12-21
