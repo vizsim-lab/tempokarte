@@ -1,0 +1,67 @@
+{
+ "version": 1,
+ "erzeugt": "2026-12-21",
+ "klassen": [
+  0,
+  40,
+  50,
+  60,
+  70,
+  80,
+  90,
+  100,
+  110,
+  120,
+  130,
+  140,
+  150,
+  160,
+  170,
+  180
+ ],
+ "dateien": {
+  "index": "index.json",
+  "details": "details/{n}.json"
+ },
+ "quellen": [
+  {
+   "code": "bast_tempo",
+   "familie": "autobahn",
+   "name": "BASt, Autobahn-Zählstellen",
+   "traeger": "Bundesanstalt für Straßen- und Verkehrswesen (BASt)",
+   "titel": "Gesamtergebnistabelle zur Geschwindigkeitsauswertung",
+   "herausgeber": "Bundesanstalt für Straßen- und Verkehrswesen",
+   "art": "Induktionsschleifen fester Zählstellen an Autobahnen, Mittel über alle Tage und Stunden der ausgewerteten Monate, je Fahrtrichtung",
+   "fahrzeuge": "Leichtverkehr ohne Anhänger (Pkw, Krafträder, Lieferwagen bis 3,5 t)",
+   "weg": "auf Anfrage nach dem Informationsfreiheitsgesetz über FragDenStaat",
+   "portal": "https://fragdenstaat.de/anfrage/geschwindigkeitsmessungen-auf-bab-gesamtergebnistabellen-ab-2015/",
+   "ohne_lizenz": {
+    "herausgegeben": "auf zwei Anfragen nach dem Informationsfreiheitsgesetz als Excel-Tabellen herausgegeben, ohne Lizenzangabe",
+    "geprueft": "2026-12-21"
+   },
+   "hinweise": [
+    "Eine Zählstelle misst das Tempo an einem Punkt. Die Tabelle für 2024 enthält 65 Zählstellen, davon 59 in Niedersachsen, Baden-Württemberg und Sachsen. Mittelwerte beschreiben diese Stellen, nicht das Autobahnnetz.",
+    "Für 2015 bis 2023 gibt es laut BASt keine solche Auswertung.",
+    "V85 und Anteil über dem Limit rechnet die Karte für alle Jahre aus den Klassen. Die Spalte „Anteil schneller als TL“ der Tabellen 2010–2014 bezieht sich auf 130 km/h, sobald beim Limit ein Zusatz steht (etwa „100 (200m nach TL 120)“), und bleibt deshalb außen vor."
+   ],
+   "herkunft": {
+    "2010": "https://fragdenstaat.de/anfrage/orte-und-ergebnisse-der-geschwindigkeitsmessstellen-auf-bab/",
+    "2011": "https://fragdenstaat.de/anfrage/orte-und-ergebnisse-der-geschwindigkeitsmessstellen-auf-bab/",
+    "2012": "https://fragdenstaat.de/anfrage/orte-und-ergebnisse-der-geschwindigkeitsmessstellen-auf-bab/",
+    "2013": "https://fragdenstaat.de/anfrage/orte-und-ergebnisse-der-geschwindigkeitsmessstellen-auf-bab/",
+    "2014": "https://fragdenstaat.de/anfrage/orte-und-ergebnisse-der-geschwindigkeitsmessstellen-auf-bab/",
+    "2024": "https://fragdenstaat.de/anfrage/geschwindigkeitsmessungen-auf-bab-gesamtergebnistabellen-ab-2015/"
+   },
+   "stellen": 112,
+   "messungen": 638,
+   "jahre": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2024
+   ]
+  }
+ ]
+}

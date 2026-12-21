@@ -1,0 +1,110 @@
+# Fernziele der BASt-Zählstellen (Spalte Fernziel_Ri) mit ungefährer Lage. Die Pipeline rechnet daraus
+# die Fahrtrichtung (tempokarte.richtung); auf ein, zwei Kilometer kommt es nicht an.
+# Orte nachgeschlagen bei GeoNames (CC BY 4.0, https://www.geonames.org), Autobahnknoten von Hand.
+name;lon;lat
+Aachen;6.08;50.78
+AD Alhorn.Heide (A1);8.25;52.85
+AD Breitscheid (A52);6.87;51.36
+AD Dernbach (A3);7.76;50.45
+AD Hann.-Nord (A7);9.83;52.52
+AD Hann.-West (A2);9.65;52.42
+AD Hattenbach (A7);9.52;50.79
+AD Havelland;12.98;52.70
+AD Nonnweiler (A1);6.98;49.61
+AD Oldbg.-West (A28);8.17;53.15
+AD Pankow (A10);13.42;52.65
+AD Vulkaneifel (A1);6.86;50.15
+AD Werder;12.82;52.35
+AK Oldbg.-Nord (A29);8.25;53.19
+AS Prenzl. Promenade;13.43;52.56
+Aschaffenburg;9.15;49.98
+Bad Oeynhausen;8.80;52.21
+Bautzen;14.43;51.18
+Berlin;13.41;52.52
+Berlin (A10/A113);13.41;52.52
+Bingen;7.90;49.97
+Boleslawiec (PL);15.57;51.26
+Bonn;7.10;50.73
+Bottrop;6.93;51.52
+Braunschweig;10.53;52.27
+Breitengüßbach;10.89;49.97
+Bremen;8.81;53.08
+Bremerhaven;8.58;53.55
+Celle;10.08;52.62
+Chemnitz;12.93;50.84
+Deggendorf;12.96;48.84
+Delmenhorst;8.63;53.05
+Dortmund;7.47;51.51
+Dreieck Holledau (A9);11.58;48.58
+Dreieck Stuhr (A1);8.73;53.01
+Dresden;13.74;51.05
+Dresden (A4);13.74;51.05
+Duisburg;6.77;51.43
+Düsseldorf;6.78;51.22
+Emden;7.21;53.37
+Flensburg;9.44;54.79
+Frankfurt a. Main;8.68;50.12
+Gera;12.08;50.88
+Gießen;8.68;50.59
+Halle a. d. Saale;11.98;51.48
+Hamburg;9.99;53.55
+Hannover;9.73;52.37
+Hannover-Messe;9.80;52.32
+Heidelberg;8.69;49.41
+Heilbronn;9.22;49.14
+Hermsdorf;11.86;50.90
+Hockenheim;8.55;49.32
+Hof;11.91;50.31
+Kaiserslautern;7.77;49.44
+Karlsruhe;8.40;49.01
+Kassel;9.50;51.32
+Koblenz;7.58;50.35
+Krefeld;6.55;51.34
+Kreuz Hegau;8.87;47.81
+Köln;6.95;50.93
+Landshut;12.16;48.53
+Landstuhl;7.57;49.41
+Leer;7.46;53.23
+Leipzig;12.37;51.34
+Lichtenfels;11.06;50.15
+Lindau;9.68;47.55
+Ludwigshafen;8.45;49.48
+Lörrach;7.66;47.61
+Lübeck;10.69;53.87
+Lüneburg;10.42;53.25
+Magdeburg;11.63;52.13
+Mainz;8.28;49.98
+Mannheim;8.47;49.49
+Memmingen;10.19;47.98
+Mönchengladbach;6.44;51.19
+München;11.58;48.14
+Münster;7.63;51.96
+Nimwegen (NL);5.85;51.84
+Nürnberg;11.08;49.45
+Oberhausen;6.86;51.48
+Oldenburg;8.21;53.14
+Oldenburg i.H.;10.89;54.29
+Olpe;7.85;51.03
+Osnabrück;8.05;52.27
+Passau;13.43;48.57
+Pilsen (CZ);13.38;49.75
+Pirmasens;7.61;49.20
+Plauen;12.14;50.50
+Prag (CZ);14.42;50.09
+Rostock;12.14;54.09
+Saarbrücken;7.01;49.23
+Saarlouis;6.75;49.31
+Schaffhausen (CH);8.63;47.70
+Singen;8.84;47.76
+Stade;9.47;53.59
+Stettin (PL);14.55;53.43
+Stockach;9.01;47.85
+Stuttgart;9.18;48.78
+Ulm;9.99;48.40
+Waidhaus;12.50;49.64
+Walsrode;9.59;52.86
+Weiden;12.16;49.68
+Weil am Rhein;7.62;47.59
+Wilhelmshaven;8.10;53.55
+Würzburg;9.95;49.79
+Zwickau;12.49;50.73

@@ -1,0 +1,13 @@
+nr: 6
+status: research
+name: Neuss, Dialog-Displays
+traeger: Stadt Neuss, aufbereitet von einer Privatperson
+was: je Fahrzeug Geschwindigkeit und Zeit, dazu fertige V85 und Stundenverteilungen; Limit bekannt
+umfang: 109 Auslesungen
+lizenz_stand: CC0 laut Betreiber des Repositorys; ob die Stadt das deckt, ist offen
+links:
+  - https://github.com/Khazuar/neuss-dialogdisplays
+notiz: >-
+  Lage teils geschätzt. Ein sichtbares Display kann das Tempo selbst senken: Werte nur mit dem
+  Hinweis „mit Anzeige“. Vorher die Lizenz mit der Stadt klären.
+geprueft: 2026-12-21

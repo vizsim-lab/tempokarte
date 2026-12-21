@@ -1,0 +1,15 @@
+nr: 2
+status: research
+name: Moers, Seitenradar
+traeger: Stadt Moers, Fachdienst Verkehr/Straße
+was: je Fahrzeug Geschwindigkeit, Länge, Fahrspur und Zeit; das Tempolimit steht im Dateinamen
+umfang: rund 540 Tagesmessungen an 140 Stellen, 2010–2022
+lizenz: dl-de/zero-2-0
+lizenz_url: https://www.govdata.de/dl-de/zero-2-0
+lizenz_stand: offen, am Datensatz genannt
+links:
+  - https://www.offenesdatenportal.de/dataset/verkehrszahlung-in-moers-2021
+notiz: >-
+  Abruf, Leser und Geokodierung gibt es in der Zählkarte (adapters/moers_radar.py), dort ohne die
+  Geschwindigkeit. Nächster Schritt: Leser übernehmen, Klassen und V85 aus den Einzelfahrzeugen.
+geprueft: 2026-12-21

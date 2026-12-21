@@ -1,0 +1,16 @@
+nr: 11
+status: research
+name: enviroCar (FCD)
+traeger: enviroCar, Universität Münster und 52°North
+was: einzelne Fahrten mit Position und Geschwindigkeit aus dem Auto, Anfang und Ende gekappt
+umfang: freiwillig freigegebene Fahrten seit 2013, Schwerpunkte und Zahl noch ungeprüft
+lizenz: ODbL 1.0
+lizenz_url: https://opendatacommons.org/licenses/odbl/1-0/
+lizenz_stand: offen, im Datenportal der Stadt Münster genannt
+links:
+  - https://opendata.stadt-muenster.de/dataset/envirocar-fahrzeug-sensordaten-und-fahrtstrecken
+  - https://envirocar.github.io/
+notiz: >-
+  Wenige Freiwillige, keine Stichprobe: Je Abschnitt zeigen die Fahrten einzelne Personen, nicht den
+  Verkehr. Erst zählen, wo genug verschiedene Fahrten liegen; sonst nicht in die Karte.
+geprueft: 2026-12-21

@@ -1,0 +1,22 @@
+nr: 5
+status: research
+name: Berlin zählt Mobilität (Telraam)
+traeger: ADFC Berlin und Deutsches Zentrum für Luft- und Raumfahrt (DLR)
+was: >-
+  je Stunde V85 und Anteile der Pkw in 10-km/h-Klassen (0 bis ab 70), dazu Mengen; Lage und Limit
+  (aus OpenStreetMap) in einer GeoJSON-Datei
+umfang: private Kamerazähler in Berlin und Umland, seit 2021, mehrmals täglich erneuert
+lizenz: CC BY 4.0
+lizenz_url: https://creativecommons.org/licenses/by/4.0/
+lizenz_stand: offen, in der Beschreibung der Dateien genannt
+links:
+  - https://berlin-zaehlt.de/csv/
+  - https://github.com/codeforberlin/we-count
+  - https://daten.berlin.de/datensaetze/berlin-zaehlt-mobilitaet
+  - https://telraam.net/scienceus/blog/precision-accuracy-and-validations-of-the-original-telraam-sensor
+notiz: >-
+  Die einzige offene Quelle mit Verteilung an gewöhnlichen Stadtstraßen. Telraam schätzt das Tempo
+  aus der angenommenen Fahrzeuglänge und liegt nach eigener Auswertung rund 10 % zu niedrig (erst
+  zwei Vergleiche mit Radar) – in die Karte nur als „geschätzt“ und nie im Mittel mit Schleifen oder
+  Radar. Außerhalb dieses Projekts gilt für Telraam CC BY-NC 4.0.
+geprueft: 2026-12-21

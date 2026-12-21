@@ -1,0 +1,11 @@
+nr: 8
+status: research
+name: Osnabrück, Seitenradar
+traeger: Stadt Osnabrück
+was: je Fahrzeug Zeit, Richtung, Geschwindigkeit und Länge
+umfang: 44 Dateien seit 2011
+lizenz_stand: ohne Lizenz, Antwort auf eine Anfrage von 2021
+links:
+  - https://github.com/vizsim-lab/zaehlkarte/blob/main/docs/DATENLAGE.md
+notiz: Format ist aus der Zählkarte bekannt (eine Zeile je Fahrzeug). Limit und genaue Lage ergänzen.
+geprueft: 2026-12-21

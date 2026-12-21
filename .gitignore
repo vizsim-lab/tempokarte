@@ -1,0 +1,20 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.vite/
+
+# Pipeline: Rohdaten (`tempokarte fetch`; die Tabelle für 2024 von Hand, siehe docs/ENTWICKLUNG.md)
+pipeline/data/
+pipeline/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Secrets (keine im Projekt nötig – nur für den Fall)
+.env
+.env.*
+!.env.example
+
+.DS_Store

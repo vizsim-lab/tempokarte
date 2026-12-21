@@ -1,0 +1,131 @@
+# Gesamtergebnistabellen der BASt zur Geschwindigkeitsauswertung, 2010–2014 und 2024: je Zählstelle
+# und Fahrtrichtung mittlere Geschwindigkeit, Standardabweichung und 16 Geschwindigkeitsklassen.
+# Aufbau und Fallen im Kopf des Adapters (src/tempokarte/adapters/bast_tempo.py).
+nr: 1
+status: live
+adapter: bast_tempo
+name: BASt, Autobahn-Zählstellen
+traeger: Bundesanstalt für Straßen- und Verkehrswesen (BASt)
+titel: Gesamtergebnistabelle zur Geschwindigkeitsauswertung
+herausgeber: Bundesanstalt für Straßen- und Verkehrswesen
+art: >-
+  Induktionsschleifen fester Zählstellen an Autobahnen, Mittel über alle Tage und Stunden der
+  ausgewerteten Monate, je Fahrtrichtung
+fahrzeuge: Leichtverkehr ohne Anhänger (Pkw, Krafträder, Lieferwagen bis 3,5 t)
+weg: >-
+  auf Anfrage nach dem Informationsfreiheitsgesetz über FragDenStaat
+portal: https://fragdenstaat.de/anfrage/geschwindigkeitsmessungen-auf-bab-gesamtergebnistabellen-ab-2015/
+ohne_lizenz:
+  herausgegeben: >-
+    auf zwei Anfragen nach dem Informationsfreiheitsgesetz als Excel-Tabellen herausgegeben, ohne
+    Lizenzangabe
+  geprueft: 2026-12-21
+hinweise:
+  - >-
+    Eine Zählstelle misst das Tempo an einem Punkt. Die Tabelle für 2024 enthält 65 Zählstellen,
+    davon 59 in Niedersachsen, Baden-Württemberg und Sachsen. Mittelwerte beschreiben diese
+    Stellen, nicht das Autobahnnetz.
+  - >-
+    Für 2015 bis 2023 gibt es laut BASt keine solche Auswertung.
+  - >-
+    V85 und Anteil über dem Limit rechnet die Karte für alle Jahre aus den Klassen. Die Spalte
+    „Anteil schneller als TL“ der Tabellen 2010–2014 bezieht sich auf 130 km/h, sobald beim Limit
+    ein Zusatz steht (etwa „100 (200m nach TL 120)“), und bleibt deshalb außen vor.
+
+# Rohdateien. Die Dateien 2010–2014 liegen im Repo vizsim/autobahn_speeds (Commit fest), die für
+# 2024 nur an der Anfrage auf FragDenStaat, dessen robots.txt Werkzeuge ausschließt: von Hand laden.
+dateien:
+  2010:
+    name: Geschw_Gesamtergebnistabelle_DE_10.xlsx
+    sha256: 46e3dad088d4a99893e2f8aff7e2eb8ba2134f1afdb96c6e150047163bc748a5
+    url: https://raw.githubusercontent.com/vizsim/autobahn_speeds/2759cd20fa26f366775915a83e8270fe690b7c18/Geschw_Gesamtergebnistabelle_DE_10.xlsx
+    herkunft: https://fragdenstaat.de/anfrage/orte-und-ergebnisse-der-geschwindigkeitsmessstellen-auf-bab/
+  2011:
+    name: Geschw_Gesamtergebnistabelle_DE_11.xlsx
+    sha256: e4854334f04751586478689983402fdf161aa649f8f656280d3e7e180cfe4d50
+    url: https://raw.githubusercontent.com/vizsim/autobahn_speeds/2759cd20fa26f366775915a83e8270fe690b7c18/Geschw_Gesamtergebnistabelle_DE_11.xlsx
+    herkunft: https://fragdenstaat.de/anfrage/orte-und-ergebnisse-der-geschwindigkeitsmessstellen-auf-bab/
+  2012:
+    name: Geschw_Gesamtergebnistabelle_DE_12.xlsx
+    sha256: 02a228ccd86246daa6de418ed1f293db4f7352dae2b414790dffac4c68e13d29
+    url: https://raw.githubusercontent.com/vizsim/autobahn_speeds/2759cd20fa26f366775915a83e8270fe690b7c18/Geschw_Gesamtergebnistabelle_DE_12.xlsx
+    herkunft: https://fragdenstaat.de/anfrage/orte-und-ergebnisse-der-geschwindigkeitsmessstellen-auf-bab/
+  2013:
+    name: Geschw_Gesamtergebnistabelle_DE_13.xlsx
+    sha256: b2d0ffd3224c7ce0222cffcf010239d9ef1d351b7c7c4c095c0b48fc29f00ea1
+    url: https://raw.githubusercontent.com/vizsim/autobahn_speeds/2759cd20fa26f366775915a83e8270fe690b7c18/Geschw_Gesamtergebnistabelle_DE_13.xlsx
+    herkunft: https://fragdenstaat.de/anfrage/orte-und-ergebnisse-der-geschwindigkeitsmessstellen-auf-bab/
+  2014:
+    name: Geschw_Gesamtergebnistabelle_DE_14.xlsx
+    sha256: 0294c8e7ec10db24b0ad777aacaf9ff6cc9d225cbbcb6dfbbda87e076a35818a
+    url: https://raw.githubusercontent.com/vizsim/autobahn_speeds/2759cd20fa26f366775915a83e8270fe690b7c18/Geschw_Gesamtergebnistabelle_DE_14.xlsx
+    herkunft: https://fragdenstaat.de/anfrage/orte-und-ergebnisse-der-geschwindigkeitsmessstellen-auf-bab/
+  2024:
+    name: geschw-gesamtergebnistabelle-de-24-lvo.xlsx
+    sha256: 09778fa9e7b055718b82c7346c69952471d0b292e49633fa7636163461aa3831
+    herkunft: https://fragdenstaat.de/anfrage/geschwindigkeitsmessungen-auf-bab-gesamtergebnistabellen-ab-2015/
+
+# Tempolimit (Spalte TL_Ri, Freitext) -> Limit. Jede Schreibweise steht hier, eine unbekannte bricht
+# den Bau ab. `wert` null = kein Tempolimit; `art` (fehlt = fest): anlage = Verkehrsbeeinflussungs-
+# anlage (VBA), kann zeitweise niedriger schalten; zeitweise = nur zu bestimmten Uhrzeiten;
+# naesse = nur bei Nässe. `zusatz` erscheint in der Karte.
+limits:
+  "nein": {wert: null}
+  "130": {wert: 130}
+  "120": {wert: 120}
+  "100": {wert: 100}
+  "80": {wert: 80}
+  "nein - VBA": {wert: null, art: anlage}
+  "nein VBA": {wert: null, art: anlage}
+  "VBA (max -)": {wert: null, art: anlage}
+  "VBA (max 130)": {wert: 130, art: anlage}
+  "130 - VBA": {wert: 130, art: anlage}
+  "120 - VBA": {wert: 120, art: anlage}
+  "100 - VBA": {wert: 100, art: anlage}
+  "80- VBA": {wert: 80, art: anlage}
+  "120 (6 - 20 Uhr)": {wert: 120, art: zeitweise, zusatz: 6–20 Uhr}
+  "120 (8 - 20 Uhr)": {wert: 120, art: zeitweise, zusatz: 8–20 Uhr}
+  "120 (22 - 6 Uhr)": {wert: 120, art: zeitweise, zusatz: 22–6 Uhr}
+  "100 (6 - 10 Uhr)": {wert: 100, art: zeitweise, zusatz: 6–10 Uhr}
+  "nein (120 bei Nässe)": {wert: 120, art: naesse}
+  "nein (130 bei Nässe)": {wert: 130, art: naesse}
+  "nein (50m vor TL 100)": {wert: null, zusatz: 50 m vor Tempo 100}
+  "nein (50m nach Aufhebung TL 120)": {wert: null, zusatz: 50 m nach dem Ende von Tempo 120}
+  "nein (100m nach Aufhebung TL 100)": {wert: null, zusatz: 100 m nach dem Ende von Tempo 100}
+  "nein (1.500m vor BAB-Ende)": {wert: null, zusatz: 1.500 m vor dem Ende der Autobahn}
+  # 2010 mit 120, ab 2011 dieselbe Stelle mit „nein“ geführt: 50 m hinter dem Ende gilt es nicht mehr
+  "120 (50m nach Aufhebung TL 120)": {wert: null, zusatz: 50 m nach dem Ende von Tempo 120}
+  "100 (200m nach TL 120)": {wert: 100, zusatz: 200 m nach Tempo 120}
+  "100 (100m nach Anordnung TL 100)": {wert: 100, zusatz: 100 m nach dem Beginn}
+  "100 (600m nach BAB-Anfang)": {wert: 100, zusatz: 600 m nach dem Beginn der Autobahn}
+  "80 (Straßenschäden; 60 ≥3,5t)": {wert: 80, zusatz: "wegen Straßenschäden, 60 ab 3,5 t"}
+  "80 (Straßenschäden; 60 >=3,5t)": {wert: 80, zusatz: "wegen Straßenschäden, 60 ab 3,5 t"}
+
+# Lkw-Überholverbot (Lkw_ÜV_Ri, Freitext) -> ja | nein | zeitweise | null (keine Angabe)
+lkw_ueberholverbot:
+  "nein": nein
+  "Nein": nein
+  "ja": ja
+  "ja, ab 3,5 t": ja
+  "ja ZZ1048-20": ja
+  "ja ZZ1049-13": ja
+  "ja (? - ? Uhr)": zeitweise
+  "ja (6 - 19 Uhr)": zeitweise
+  "ja ZZ1048-20; 6-19 Uhr": zeitweise
+  "ja ZZ1048-20; 6-21 Uhr": zeitweise
+  "ja, ab 3,5 t ZZ1053-33; 6-21 Uhr": zeitweise
+  "ja, ab 3,5 t 16-19 Uhr": zeitweise
+  "SBA": zeitweise
+  "- keine Angabe -": null
+
+# Kontrolle nach jedem Bau: einfache Mittel der Richtungen je Limit und ihre Zahl müssen die Werte
+# aus Tabelle 7 der BASt-Studie zum Tempolimit (März 2025, im Auftrag des BMV) treffen. Tempo 130
+# steht dort als Szenario (117,3 km/h) und fehlt deshalb hier.
+# https://www.bmv.de/SharedDocs/DE/Artikel/StV/bast-studie-co2-einsparmoeglichkeiten-tempolimit-autobahnen.html
+kontrolle:
+  jahr: 2024
+  mittel:
+    "80": [85.0, 4]
+    "100": [99.7, 16]
+    "120": [112.0, 17]
+    ohne: [124.1, 78]

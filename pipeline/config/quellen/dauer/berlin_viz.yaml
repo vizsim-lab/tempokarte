@@ -1,0 +1,16 @@
+nr: 4
+status: research
+name: Berlin, Verkehrsdetektion
+traeger: Senatsverwaltung für Mobilität, Verkehr, Klimaschutz und Umwelt (Verkehrsinformationszentrale)
+was: Stundenmittel der Geschwindigkeit je Messquerschnitt für Kfz, Pkw und Lkw
+umfang: rund 290 Messquerschnitte, 2015 bis Juni 2025
+lizenz: dl-de/by-2-0
+lizenz_url: https://www.govdata.de/dl-de/by-2-0
+lizenz_stand: offen, am Datensatz genannt
+links:
+  - https://daten.berlin.de/datensaetze/verkehrsdetektion-berlin
+notiz: >-
+  Abruf und Leser gibt es in der Zählkarte (dauer/berlin_viz.py), Felder v_kfz_mq_hr, v_pkw_mq_hr,
+  v_lkw_mq_hr. Nur Mittel, keine Verteilung: kein V85, kein Anteil über dem Limit. Tageswerte nur
+  mit der Verkehrsmenge als Gewicht.
+geprueft: 2026-12-21

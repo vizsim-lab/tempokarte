@@ -1,0 +1,3 @@
+# Ausnahmen von robots.txt für die Abrufe der Pipeline (tempokarte.abruf) – bisher keine.
+# Format wie in vizsim-lab/zaehlkarte: urls, quellen, grund, seit, anfrage.
+[]

@@ -1,0 +1,15 @@
+nr: 12
+status: research
+name: Autobahn GmbH, Detektoren
+traeger: Die Autobahn GmbH des Bundes
+was: Mittel je Minute und Fahrstreifen, Pkw und Nutzfahrzeuge getrennt
+umfang: bundesweit; allein in Nordrhein-Westfalen 979 Zählstellen an Abschnitten ohne Limit
+lizenz_stand: nur mit Freigabe des Anbieters über die Mobilithek, Bedingungen offen
+links:
+  - https://www.iwkoeln.de/fileadmin/user_upload/Studien/IW-Trends/PDF/2024/IW-Trends_2024-04-06_Puls-Wendt.pdf
+  - https://www.bayerninfo.de/en/about-bayerninfo-1/data-offer/private-transport-data
+notiz: >-
+  Nur Echtzeit, kein Archiv: Die Karte müsste selbst mitschreiben. Bayern nennt seinen Teil
+  (Geschwindigkeit, Menge, Wetter je Minute als CSV) ausdrücklich kostenlos. Vorher Zugang zur
+  Mobilithek beantragen und klären, ob Mittelwerte veröffentlicht werden dürfen.
+geprueft: 2026-12-21

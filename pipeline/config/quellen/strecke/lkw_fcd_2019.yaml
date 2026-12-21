@@ -1,0 +1,21 @@
+nr: 10
+status: research
+name: Lkw-Reisezeiten auf Autobahnen 2019 (FCD)
+traeger: Bergische Universität Wuppertal, Fahrzeugpositionen vom ADAC
+was: >-
+  Reisezeit von Lkw über 7,5 t je Autobahnabschnitt im 10-Minuten-Takt, montags bis freitags 4 bis
+  20 Uhr, dazu das Netz mit Geometrie (WGS 84); Tempo = Länge durch Reisezeit
+umfang: alle Autobahnen, Jahr 2019; vier Dateien, zusammen 1,2 GB
+lizenz: CC BY 4.0
+lizenz_url: https://creativecommons.org/licenses/by/4.0/
+lizenz_stand: offen, auf Zenodo genannt (Version 2)
+links:
+  - https://zenodo.org/records/18978058
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC13069021/
+notiz: >-
+  Der einzige gefundene FCD-Datensatz für ganz Deutschland, der auf einer öffentlichen Karte stehen
+  darf. Gilt nur für Lkw – über Pkw, Tempolimits oder V85 sagt er nichts. Für die Karte genügt
+  traveltimes_networksegments.parquet (134 MB) mit network_model_agg.csv (23 MB), verdichtet auf ein
+  Mittel je Abschnitt. Das Netz stammt aus OpenStreetMap (ODbL, Namensnennung). Zeitzone der
+  Zeitstempel ist Europe/Berlin.
+geprueft: 2026-12-21
